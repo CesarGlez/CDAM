@@ -1,0 +1,122 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+---
+
+<section class:list={["spotlight-section", className]} id={id}>
+  <div class="spotlight-section__lights"></div>
+
+  <div class="spotlight-section__content">
+    <slot />
+  </div>
+</section>
+
+<script>
+  function initSpotlightSections() {
+    const sections = document.querySelectorAll(".spotlight-section");
+
+    sections.forEach((section) => {
+      const container = section.querySelector(
+        ".spotlight-section__lights",
+      ) as HTMLElement;
+
+      if (!container || container.dataset.initialized === "true") return;
+
+      container.dataset.initialized = "true";
+
+      const colors = ["#042551", "#0a3a7a", "#D4AF37", "#ffffff"];
+
+      const maxSpotlights = 3;
+
+      // =========================
+      // TIMER MANAGEMENT
+      // =========================
+
+      const timers: number[] = [];
+
+      function createManagedTimeout(callback: () => void, delay: number) {
+        const timer = window.setTimeout(callback, delay);
+
+        timers.push(timer);
+
+        return timer;
+      }
+
+      function cleanup() {
+        timers.forEach(clearTimeout);
+
+        timers.length = 0;
+      }
+
+      document.addEventListener("astro:before-swap", cleanup);
+
+      // =========================
+
+      function randomBetween(min: number, max: number): number {
+        return Math.random() * (max - min) + min;
+      }
+
+      function createSpotlight() {
+        if (container.children.length >= maxSpotlights) return;
+
+        const spot = document.createElement("div");
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const size = randomBetween(200, 450);
+        const x = randomBetween(-5, 85);
+        const y = randomBetween(-10, 80);
+        const duration = randomBetween(2500, 5000);
+
+        spot.style.cssText = `
+          position: absolute;
+          width: ${size}px;
+          height: ${size}px;
+          left: ${x}%;
+          top: ${y}%;
+          background: ${color};
+          border-radius: 50%;
+          filter: blur(120px);
+          opacity: 0;
+          pointer-events: none;
+          `;
+
+        container.appendChild(spot);
+        spot.offsetHeight;
+
+        spot.style.transition = `opacity ${duration * 0.4}ms ease-in`;
+        spot.style.opacity = color === "#ffffff" ? "0.12" : "0.35";
+
+        createManagedTimeout(() => {
+          spot.style.transition = `opacity ${duration * 0.4}ms ease-out`;
+          spot.style.opacity = "0";
+        }, duration * 0.6);
+
+        createManagedTimeout(() => {
+          spot.remove();
+        }, duration);
+      }
+
+      function scheduleNext() {
+        const delay = randomBetween(250, 700);
+
+        createManagedTimeout(() => {
+          createSpotlight();
+          scheduleNext();
+        }, delay);
+      }
+
+      createSpotlight();
+
+      createManagedTimeout(() => {
+        createSpotlight();
+      }, 100);
+
+      scheduleNext();
+    });
+  }
+
+  document.addEventListener("astro:page-load", initSpotlightSections);
+</script>

@@ -1,0 +1,43 @@
+@import '../../abstracts/variables';
+@import '../../abstracts/mixins';
+
+.mv {
+  padding: $spacing-xl 0;
+  background: $color-bg;
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    @include respond-to('lg') {
+      gap: 6rem;
+    }
+  }
+
+  &__block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: stretch;
+
+
+
+
+
+    @include respond-to('lg') {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    &--reverse {
+      @include respond-to('lg') {
+        .split-wrapper {
+          order: -1;
+        }
+      }
+    }
+  }
+
+
+}

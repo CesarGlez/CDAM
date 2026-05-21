@@ -1,0 +1,15 @@
+---
+interface Props {
+  label: string;
+  link: string;
+  class?: string;
+  gradient?: "primary" | "blue-light";
+}
+
+const { label, link, class: className, gradient = "primary" } = Astro.props;
+---
+
+<a href={link} class:list={["btn-solid", gradient === "blue-light" && "btn-solid--blue-light", className]}>
+  {label}
+</a>
+

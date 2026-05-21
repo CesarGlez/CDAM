@@ -1,0 +1,48 @@
+---
+const classes = [
+  { 
+    title: 'Danza Contemporánea', 
+    level: 'Todos los niveles',
+    desc: 'Explora la libertad del movimiento y la técnica moderna.',
+    icon: '💃'
+  },
+  { 
+    title: 'Folk Fusión', 
+    level: 'Intermedio',
+    desc: 'Tradición mexicana con toques contemporáneos.',
+    icon: '✨'
+  },
+  { 
+    title: 'Expresión Corporal', 
+    level: 'Principiantes',
+    desc: 'Conecta con tus emociones a través del cuerpo.',
+    icon: '🧘'
+  },
+  { 
+    title: 'Taller de Coreografía', 
+    level: 'Avanzado',
+    desc: 'Crea tus propias piezas bajo guía profesional.',
+    icon: '🎭'
+  }
+];
+---
+<section class="classes-grid">
+  <div class="container">
+    <div class="classes-grid__header">
+      <h2 class="classes-grid__title">Nuestras <span class="text-gradient-accent">Clases</span></h2>
+      <p>Encuentra el estilo que resuene con tu ritmo interno.</p>
+    </div>
+
+    <div class="classes-grid__list">
+      {classes.map(item => (
+        <div class="class-card">
+          <div class="class-card__icon">{item.icon}</div>
+          <h3 class="class-card__title">{item.title}</h3>
+          <span class="class-card__level">{item.level}</span>
+          <p class="class-card__desc">{item.desc}</p>
+          <a href="#join" class="btn btn--outline">Más info</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

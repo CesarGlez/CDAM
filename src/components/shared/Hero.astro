@@ -1,0 +1,32 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = "Eleva tu <span class='text-gradient'>Espíritu</span> a través de la <span class='text-gradient-accent'>Danza</span>",
+  subtitle = "Bienvenido a la comunidad",
+} = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero__glow hero__glow--1"></div>
+  <div class="hero__glow hero__glow--2"></div>
+
+  <div class="container hero__content">
+    <div class="hero__text">
+      <span class="hero__subtitle">{subtitle}</span>
+      <h1 class="hero__title" set:html={title} />
+      <p class="hero__description">
+        En CDAM, fusionamos la tradición con la innovación para crear
+        experiencias únicas de movimiento y expresión artística.
+      </p>
+
+      <!-- <div class="hero__btns">
+        <a href="/clases" class="btn btn--primary">Ver Clases</a>
+        <a href="/nosotros" class="btn btn--outline">Conoce Más</a>
+      </div> -->
+    </div>
+  </div>
+</section>

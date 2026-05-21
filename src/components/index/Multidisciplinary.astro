@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import multidisciplinaryImg from "../../assets/images/gallery-2.png";
+import ButtonGradient from "../shared/ButtonGradient.astro";
+import SplitImage from "../shared/SplitImage.astro";
+
+import img1 from "../../assets/images/gallery-1.png";
+import img2 from "../../assets/images/gallery-2.png";
+import img3 from "../../assets/images/gallery-3.png";
+import img4 from "../../assets/images/gallery-4.png";
+
+const missionImages = [img1, img2, img3, img4];
+---
+
+<section class="multidisciplinary" id="clases">
+  <div class="container multidisciplinary__grid">
+    <div class="multidisciplinary__content">
+      <h2 class="multidisciplinary__title">
+        Explora nuestras <span class="text-gradient-blue"
+          >Clases Multidisciplinarias</span
+        >
+      </h2>
+      <p>
+        En CDAM, ofrecemos una amplia gama de disciplinas para todos los
+        niveles. Desde la fuerza de lo urbano hasta la fluidez de lo
+        contemporáneo, cada clase está diseñada para desafiarte y potenciar tu
+        talento.
+      </p>
+      <p>
+        Nuestra misión es brindar una formación integral que permita a nuestros
+        estudiantes dominar diferentes lenguajes del movimiento, fomentando la
+        versatilidad y la expresión artística sin límites.
+      </p>
+      <ButtonGradient
+        label="Ve nuestras clases"
+        link="/clases"
+        class="multidisciplinary__cta"
+      />
+    </div>
+
+    <div class="multidisciplinary__image-container">
+      <!-- <Image
+        src={multidisciplinaryImg}
+        alt="Clases Multidisciplinarias CDAM"
+        class="multidisciplinary__image"
+      /> -->
+      <SplitImage images={missionImages} alt="Misión CDAM" />
+      <!-- <div class="multidisciplinary__image-accent"></div> -->
+    </div>
+  </div>
+</section>

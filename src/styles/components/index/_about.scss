@@ -1,0 +1,48 @@
+.about {
+  padding: $spacing-lg 0;
+
+  @include respond-to("md") {
+    padding: $spacing-xl 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+
+    @include respond-to("lg") {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__image-container {
+    position: relative;
+  }
+
+  &__image {
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+    position: relative;
+  }
+
+  &__image-accent {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 100px;
+    height: 100px;
+    background: $gradient-primary;
+    border-radius: 20px;
+    z-index: 1;
+  }
+
+  &__paragraph {
+    margin-top: clamp(2rem, 3vw, 7rem);
+  }
+
+  &__cta {
+    margin-top: 2rem;
+  }
+}

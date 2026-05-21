@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import imgDancer from "../../assets/images/nosotros/img_01.png";
+---
+
+<section class="presentation">
+  <div class="container presentation__grid">
+    <div class="presentation__content">
+      <h2 class="presentation__title">
+        Pasión que trasciende <span class="text-gradient-blue"
+          >Generaciones</span
+        >
+      </h2>
+      <p class="presentation__text">
+        En CDAM, no solo enseñamos pasos; cultivamos el alma a través del
+        movimiento. Nuestra misión es preservar y difundir la riqueza de la
+        danza folklórica y contemporánea, creando un espacio donde la tradición
+        se encuentra con la innovación.
+      </p>
+      <p class="presentation__text">
+        Con más de una década de trayectoria, nos hemos consolidado como una
+        comunidad vibrante donde cada estudiante descubre su propio potencial
+        artístico bajo la guía de instructores apasionados y expertos.
+      </p>
+      <div class="presentation__stats">
+        <div class="presentation__stat">
+          <span class="text-gradient">10+</span>
+          <p>Años de Experiencia</p>
+        </div>
+        <div class="presentation__stat">
+          <span class="text-gradient">500+</span>
+          <p>Alumnos Formados</p>
+        </div>
+      </div>
+    </div>
+    <div class="presentation__image-container">
+      <Image
+        src={imgDancer}
+        alt="Bailarina de Folklore Mexicano"
+        class="presentation__image"
+      />
+    </div>
+  </div>
+</section>

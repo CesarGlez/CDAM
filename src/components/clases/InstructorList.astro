@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import instructorsImg from "../../assets/images/instructors.png";
+
+const instructors = [
+  {
+    name: "Elena Martínez",
+    role: "Directora Artística",
+    bio: "20 años de trayectoria en danza contemporánea.",
+  },
+  {
+    name: "Carlos Ruiz",
+    role: "Maestro de Folclore",
+    bio: "Especialista en danzas regionales y fusión.",
+  },
+  {
+    name: "Sofía Chen",
+    role: "Coreógrafa",
+    bio: "Experta en movimiento fluido y expresión corporal.",
+  },
+];
+---
+
+<section class="instructors">
+  <div class="container">
+    <div class="instructors__header">
+      <h2 class="instructors__title">
+        Nuestros <span class="text-gradient">Maestros</span>
+      </h2>
+      <p>Un equipo apasionado dedicado a guiar tu camino artístico.</p>
+    </div>
+
+    <div class="instructors__grid">
+      <div class="instructors__image-wrapper">
+        <Image
+          src={instructorsImg}
+          alt="Instructores CDAM"
+          class="instructors__main-img"
+        />
+      </div>
+
+      <div class="instructors__list">
+        {
+          instructors.map((instructor) => (
+            <div class="instructor-card">
+              <h3 class="instructor-card__name">{instructor.name}</h3>
+              <span class="instructor-card__role">{instructor.role}</span>
+              <p class="instructor-card__bio">{instructor.bio}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

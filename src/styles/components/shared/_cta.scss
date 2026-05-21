@@ -1,0 +1,62 @@
+.cta {
+  padding: $spacing-lg 0;
+
+  @include respond-to("md") {
+    padding: $spacing-lg 0;
+  }
+
+  &--card-only {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+    max-width: 100%;
+
+    .cta__card {
+      margin: 0;
+      max-width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+
+  &__card {
+    @include glass(0.05, 30px);
+    border-radius: 30px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+
+    &--blue-light {
+      &::before {
+        background: radial-gradient(circle, rgba($color_light_blue, 0.12) 0%, transparent 70%) !important;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba($color_gold, 0.1) 0%, transparent 70%);
+      z-index: -1;
+    }
+  }
+
+  &__title {
+    font-size: clamp(1.3rem, 4vw, 2.5rem);
+    margin-bottom: 1.5rem;
+  }
+
+  &__action {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+}

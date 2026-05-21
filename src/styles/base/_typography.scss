@@ -1,0 +1,49 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: $spacing-sm;
+}
+
+h1 {
+  @include poppins-bold();
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  @include poppins-bold();
+  font-size: clamp(1.8rem, 2.5vw, 3.5rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  @include poppins-bold();
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+p {
+  @include roboto-regular();
+  margin-bottom: $spacing-md;
+  color: $color-text-muted;
+  font-size: clamp(1rem, 1vw, 4rem);
+}
+
+.text-gradient {
+  @include text-gradient($gradient-primary);
+}
+
+.text-gradient-blue {
+  @include text-gradient($gradient-blue-light);
+}
+
+.text-gradient-blue-white {
+  @include text-gradient($gradient-blue-white);
+}
+.text-gradient-accent {
+  @include text-gradient($gradient-primary);
+}

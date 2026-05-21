@@ -1,0 +1,73 @@
+@import "../../abstracts/variables";
+@import "../../abstracts/mixins";
+
+.text-card {
+  @include glass(0.08, 16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+
+  &__subtitle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__line {
+    width: 40px;
+    height: 2px;
+    background: $color_gold;
+  }
+
+  &__icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color_blue;
+    width: 24px;
+    height: 24px;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__subtitle {
+    @include anton();
+    font-size: 1.2rem;
+  }
+
+  &__title {
+    @include poppins-bold();
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+
+    @include respond-to("lg") {
+      font-size: 2.2rem;
+    }
+  }
+
+  &__content {
+    p {
+      @include roboto-regular();
+      color: $color-text-muted;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin: 0;
+      margin-bottom: 1rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}

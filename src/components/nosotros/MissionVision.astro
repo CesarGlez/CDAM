@@ -1,0 +1,58 @@
+---
+import TextCard from "../shared/TextCard.astro";
+import SplitImage from "../shared/SplitImage.astro";
+import img1 from "../../assets/images/gallery-1.png";
+import img2 from "../../assets/images/gallery-2.png";
+import img3 from "../../assets/images/gallery-3.png";
+import img4 from "../../assets/images/gallery-4.png";
+import imgAbout from "../../assets/images/about.png";
+import imgInstructors from "../../assets/images/instructors.png";
+import imgMain from "../../assets/images/nosotros/img_01.png";
+
+const missionImages = [img1, img2, img3, img4];
+const visionImages = [imgAbout, imgInstructors, imgMain, img1];
+---
+
+<section class="mv">
+  <div class="container">
+    <div class="mv__wrapper">
+      <!-- Top Row: Mission -->
+      <div class="mv__block">
+        <TextCard
+          subtitle="Nuestra Misión"
+          title="Formar artistas íntegros a través de la danza,"
+          title_gradiant="preservando nuestras raíces."
+          icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
+        >
+          <p>
+            Fomentamos la disciplina, el respeto y la pasión en cada movimiento.
+            Creamos un espacio donde la tradición se encuentra con la
+            innovación, construyendo puentes entre generaciones a través del
+            arte del movimiento.
+          </p>
+        </TextCard>
+
+        <SplitImage images={missionImages} alt="Misión CDAM" />
+      </div>
+
+      <!-- Bottom Row: Vision -->
+      <div class="mv__block mv__block--reverse">
+        <SplitImage images={visionImages} alt="Visión CDAM" />
+
+        <TextCard
+          subtitle="Nuestra Visión"
+          title="Ser el centro de formación"
+          title_gradiant="artística referente en la región."
+          icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
+        >
+          <p>
+            Aspiramos a crear una nueva generación de artistas que lleven el
+            legado cultural de la danza más allá de nuestras fronteras,
+            reconocidos por su excelencia académica y su impacto social en la
+            comunidad.
+          </p>
+        </TextCard>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,142 @@
+---
+import CTA from "../shared/CTA.astro";
+---
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-section__grid">
+      <!-- Left Column: Info & Schedules -->
+      <div class="contact-section__info">
+        <h2 class="contact-section__title">
+          ¿Listo para bailar con <span class="text-gradient-blue">nosotros</span>?
+        </h2>
+        <p class="contact-section__text">
+          Ya sea que quieras formar parte de nuestro grupo, contratar una
+          presentación o simplemente conocer más sobre nuestra cultura, estamos
+          aquí para ti.
+        </p>
+
+        <div class="contact-cards">
+          <!-- Email Card -->
+          <!-- <div class="contact-card">
+            <div class="contact-card__icon contact-card__icon--email">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div class="contact-card__content">
+              <span class="contact-card__label">Email</span>
+              <a href="mailto:info@condormalku.com" class="contact-card__value"
+                >info@condormalku.com</a
+              >
+            </div>
+          </div> -->
+
+          <!-- Phone Card -->
+          <div class="contact-card">
+            <div class="contact-card__icon contact-card__icon--phone">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                ></path>
+              </svg>
+            </div>
+            <div class="contact-card__content">
+              <span class="contact-card__label">Teléfono</span>
+              <a href="tel:+15551234567" class="contact-card__value"
+                >+1 (555) 123-4567</a
+              >
+            </div>
+          </div>
+
+          <!-- Location Card -->
+          <div class="contact-card">
+            <div class="contact-card__icon contact-card__icon--location">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="contact-card__content">
+              <span class="contact-card__label">Ubicación</span>
+              <span class="contact-card__value">Centro Cultural Andino</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rehearsal Schedules -->
+        <div class="schedule-card">
+          <div class="schedule-card__header">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="schedule-card__clock"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <h3 class="schedule-card__title">Horarios de Ensayo</h3>
+          </div>
+          <div class="schedule-card__body">
+            <div class="schedule-card__item">
+              <div class="schedule-card__icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <div class="schedule-card__details">
+                <span class="schedule-card__days">Martes y Jueves</span>
+                <span class="schedule-card__hours">7:00 PM - 9:00 PM</span>
+              </div>
+            </div>
+            <div class="schedule-card__divider"></div>
+            <p class="schedule-card__footer">
+              ✨ Nuevos miembros siempre bienvenidos
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: CTA -->
+      <div class="contact-section__cta-container">
+        <CTA isCardOnly={true} gradient="blue-light" />
+      </div>
+    </div>
+  </div>
+</section>

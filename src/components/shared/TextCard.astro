@@ -1,0 +1,41 @@
+---
+interface Props {
+  subtitle: string;
+  title: string;
+  title_gradiant?: string;
+  gradientClass?: string;
+  class?: string;
+  icon?: string;
+}
+
+const {
+  subtitle,
+  title,
+  title_gradiant,
+  gradientClass = "text-gradient",
+  class: className = "",
+  icon,
+} = Astro.props;
+---
+
+<div class={`text-card ${className}`}>
+  <div class="text-card__subtitle-wrapper">
+    {
+      icon ? (
+        <span class="text-card__icon-wrapper" set:html={icon} />
+      ) : (
+        <span class="text-card__line" />
+      )
+    }
+    <p class={`text-card__subtitle text-gradient-blue ${gradientClass}`}>
+      {subtitle}
+    </p>
+  </div>
+  <h3 class="text-card__title">
+    {title}
+    <span class="text-gradient-blue-white">{title_gradiant}</span>
+  </h3>
+  <div class="text-card__content">
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,17 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  images: any[];
+  alt: string;
+  class?: string;
+}
+
+const { images, alt, class: className = "" } = Astro.props;
+---
+
+<div class={`split-wrapper ${className}`}>
+  {images.slice(0, 4).map((img, idx) => (
+    <Image src={img} alt={`${alt} - Imagen ${idx + 1}`} class="split-img" />
+  ))}
+</div>

@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/shared/Navbar.astro";
+import Hero from "../components/shared/Hero.astro";
+import About from "../components/index/About.astro";
+import Presentation from "../components/nosotros/Presentation.astro";
+import MissionVision from "../components/nosotros/MissionVision.astro";
+import Values from "../components/nosotros/Values.astro";
+import ContactSection from "../components/nosotros/ContactSection.astro";
+import InstructorList from "../components/clases/InstructorList.astro";
+import Gallery from "../components/index/Gallery.astro";
+import Footer from "../components/shared/Footer.astro";
+import SpotlightSection from "../components/shared/SpotlightSection.astro";
+---
+
+<Layout title="Nosotros | CDAM">
+	<Navbar />
+	<main>
+		<Hero
+			title="Nuestra Historia"
+			subtitle="Desde el corazón de la tradición"
+		/>
+
+		<SpotlightSection>
+			<Presentation />
+		</SpotlightSection>
+
+		<SpotlightSection>
+			<MissionVision />
+		</SpotlightSection>
+
+		<Values />
+
+		<SpotlightSection>
+			<ContactSection />
+		</SpotlightSection>
+	</main>
+	<Footer />
+</Layout>

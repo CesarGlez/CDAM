@@ -1,0 +1,36 @@
+---
+import SplitImage from "../shared/SplitImage.astro";
+
+import img1 from "../../assets/images/gallery-1.png";
+import img2 from "../../assets/images/gallery-2.png";
+import img3 from "../../assets/images/gallery-3.png";
+import img4 from "../../assets/images/gallery-4.png";
+
+const images = [img1, img2, img3, img4];
+---
+
+<section class="classes-intro">
+  <div class="container classes-intro__grid">
+    <div class="classes-intro__content">
+      <h2 class="classes-intro__title">
+        Bienvenido a nuestras
+        <span class="text-gradient-blue">Clases de Danza</span>
+      </h2>
+      <p>
+        En CDAM, cada clase es una oportunidad para crecer como artista.
+        Ofrecemos una amplia variedad de disciplinas impartidas por instructores
+        de élite, diseñadas para todos los niveles — desde principiantes hasta
+        bailarines avanzados.
+      </p>
+      <p>
+        Descubre tu estilo, domina nuevas técnicas y forma parte de una
+        comunidad apasionada por el movimiento. Aquí encontrarás el espacio
+        perfecto para desarrollar tu talento y expresarte sin límites.
+      </p>
+    </div>
+
+    <div class="classes-intro__image-container">
+      <SplitImage images={images} alt="Clases CDAM" />
+    </div>
+  </div>
+</section>

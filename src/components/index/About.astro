@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import aboutImg from "../../assets/images/about.png";
+import ButtonGradient from "../shared/ButtonGradient.astro";
+---
+
+<section class="about" id="about">
+  <div class="container about__grid">
+    <div class="about__image-container">
+      <Image
+        src={aboutImg}
+        alt="Danzantes CDAM"
+        class="about__image"
+        width={1000}
+        height={750}
+      />
+      <div class="about__image-accent"></div>
+    </div>
+
+    <div class="about__content">
+      <h2 class="about__title">
+        Más que una escuela, una <span class="text-gradient">Comunidad</span>
+      </h2>
+
+      <div class="about__paragraph">
+        <p>
+          CDAM nació de la pasión por preservar y evolucionar el arte del
+          movimiento. Creemos que la danza es un lenguaje universal que conecta
+          cuerpos, mentes y almas.
+        </p>
+
+        <p>
+          Nuestra metodología combina la disciplina técnica con la libertad
+          creativa, permitiendo que cada estudiante encuentre su propia voz a
+          través del baile.
+        </p>
+      </div>
+
+      <ButtonGradient
+        label="Conoce nuestra historia"
+        link="/nosotros"
+        class="about__cta"
+      />
+    </div>
+  </div>
+</section>

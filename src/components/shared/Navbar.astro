@@ -1,0 +1,59 @@
+---
+---
+<nav class="navbar">
+  <div class="container navbar__content">
+    <a href="/" class="navbar__logo">
+      CONDOR<span>MALKU</span>
+    </a>
+    
+    <ul class="navbar__links">
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/nosotros">Nosotros</a></li>
+      <li><a href="/clases">Clases</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+
+    <div class="navbar__actions">
+      <a href="#join" class="btn btn--primary">Unirse</a>
+    </div>
+
+    <button class="navbar__toggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.querySelector('.navbar__toggle');
+  const links = document.querySelector('.navbar__links');
+  
+  toggle?.addEventListener('click', () => {
+    links?.classList.toggle('active');
+    toggle?.classList.toggle('active');
+  });
+
+  let lastScrollY = window.scrollY;
+  const navbar = document.querySelector('.navbar');
+
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+
+    // Smart Navbar: Hide on scroll down, show on scroll up
+    if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      navbar?.classList.add('navbar--hidden');
+    } else {
+      navbar?.classList.remove('navbar--hidden');
+    }
+
+    // Background style on scroll
+    if (currentScrollY > 50) {
+      navbar?.classList.add('scrolled');
+    } else {
+      navbar?.classList.remove('scrolled');
+    }
+
+    lastScrollY = currentScrollY;
+  });
+</script>

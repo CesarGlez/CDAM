@@ -1,0 +1,14 @@
+---
+interface Props {
+  label: string;
+  link: string;
+  class?: string;
+}
+
+const { label, link, class: className } = Astro.props;
+---
+
+<a href={link} class:list={["btn-gradient-outline", className]}>
+  <div class="btn-gradient-outline__label">{label}</div>
+  <div class="btn-gradient-outline__arrow"><span>&#8594;</span></div>
+</a>

@@ -1,0 +1,41 @@
+// Colors
+$color-bg: #000000;
+$color-text: #ffffff;
+$color-text-muted: #a1a1aa;
+
+$color_gold: #d4af37;
+$color_red: #932a40;
+$color_blue: #042551;
+$color_light_blue: #4a90e2;
+
+$gradient-primary: linear-gradient(135deg, $color_gold, $color_red);
+$gradient-accent: linear-gradient(135deg, $color_red, $color_blue);
+$gradient-blue-light: linear-gradient(135deg, $color_blue, $color_light_blue);
+$gradient-blue-white: linear-gradient(135deg, $color_text, $color_blue);
+$gradient-gold-blue: linear-gradient(135deg, $color_gold, $color_blue);
+$gradient-red-light: linear-gradient(135deg, $color_red, $color_light_blue);
+$gradient-glow: linear-gradient(135deg, $color_gold, $color_light_blue);
+
+// Size screens
+$screen-web-width: 1920;
+$screen-web-height: 1080;
+
+$screen-mobile-width: 393;
+$screen-mobile-height: 852;
+
+// Typography
+$font-main: "Geist", "Inter", system-ui, sans-serif;
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 2rem;
+$spacing-lg: 4rem;
+$spacing-xl: 6rem;
+
+// Container
+$container-max-width: 1200px;
+$container-padding: 1.5rem;
+
+// Transitions
+$transition-base: all 0.3s ease;

@@ -1,0 +1,5 @@
+@use "./variables" as v;
+
+@function px-to-vw($px, $screen: v.$screen-web-width) {
+    @return ($px / $screen) * 100vw;
+}

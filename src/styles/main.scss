@@ -1,0 +1,40 @@
+@import "abstracts/variables";
+@import "abstracts/mixins";
+@import "abstracts/functions";
+
+@import "base/reset";
+@import "base/typography";
+
+@import "layout/container";
+
+// Shared Components
+@import "components/shared/navbar";
+@import "components/shared/hero";
+@import "components/shared/footer";
+@import "components/shared/cta";
+@import "components/shared/whatsapp-button";
+@import "components/shared/button-solid";
+@import "components/shared/button-gradient";
+@import "components/shared/text-card";
+@import "components/shared/split-image";
+@import "components/shared/spotlight-section";
+
+// Index Page Components
+@import "components/index/stats";
+@import "components/index/about";
+@import "components/index/multidisciplinary";
+@import "components/index/visual-break";
+@import "components/index/gallery";
+@import "components/index/trial-class-steps";
+
+// Nosotros Page Components
+@import "components/nosotros/presentation";
+@import "components/nosotros/mission-vision";
+@import "components/nosotros/values";
+@import "components/nosotros/contact-section";
+
+// Classes Page Components
+@import "components/clases/carrousel";
+@import "components/clases/instructors";
+@import "components/clases/classes-grid";
+@import "components/clases/classes-intro";
