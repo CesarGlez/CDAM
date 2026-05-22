@@ -17,7 +17,7 @@ const visionImages = [imgAbout, imgInstructors, imgMain, img1];
   <div class="container">
     <div class="mv__wrapper">
       <!-- Top Row: Mission -->
-      <div class="mv__block">
+      <div class="mv__block mv__block--reverse">
         <TextCard
           subtitle="Nuestra Misión"
           title="Formar artistas íntegros a través de la danza,"
@@ -36,9 +36,7 @@ const visionImages = [imgAbout, imgInstructors, imgMain, img1];
       </div>
 
       <!-- Bottom Row: Vision -->
-      <div class="mv__block mv__block--reverse">
-        <SplitImage images={visionImages} alt="Visión CDAM" />
-
+      <div class="mv__block">
         <TextCard
           subtitle="Nuestra Visión"
           title="Ser el centro de formación"
@@ -52,6 +50,8 @@ const visionImages = [imgAbout, imgInstructors, imgMain, img1];
             comunidad.
           </p>
         </TextCard>
+
+        <SplitImage images={visionImages} alt="Visión CDAM" />
       </div>
     </div>
   </div>

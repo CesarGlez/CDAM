@@ -26,11 +26,13 @@
   &__grid {
     display: grid;
     grid-template-columns: repeat(1, 1fr);
-    gap: 3rem;
-    margin-top: 4rem;
+    gap: 2rem;
+    margin-top: 2rem;
 
     @include respond-to("md") {
       grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-top: 4rem;
     }
   }
 }
@@ -61,47 +63,76 @@
 
   &__number {
     position: absolute;
-    width: 70px;
-    height: 70px;
+    top: 0;
+    left: 0;
+    width: 55px;
+    height: 55px;
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.2rem;
+    font-size: 1.7rem;
     font-weight: 900;
     transition: all 0.3s ease;
     z-index: 10;
+
+    @include respond-to("md") {
+      width: 70px;
+      height: 70px;
+      font-size: 2.2rem;
+    }
   }
 
   &__body {
     background: rgba($color_blue, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 8rem 2rem 3rem;
-    border-radius: 30px;
+    padding: 5.5rem 1.5rem 2rem;
+    border-radius: 20px;
     transition: all 0.4s ease;
     backdrop-filter: blur(10px);
 
-    -webkit-mask-image: radial-gradient(circle at 0 0, transparent 85px, black 86px);
-    mask-image: radial-gradient(circle at 0 0, transparent 85px, black 86px);
+    -webkit-mask-image: radial-gradient(circle at 0 0, transparent 65px, black 66px);
+    mask-image: radial-gradient(circle at 0 0, transparent 65px, black 66px);
+
+    @include respond-to("md") {
+      padding: 8rem 2rem 3rem;
+      border-radius: 30px;
+      -webkit-mask-image: radial-gradient(circle at 0 0, transparent 85px, black 86px);
+      mask-image: radial-gradient(circle at 0 0, transparent 85px, black 86px);
+    }
   }
 
   &__icon {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
     display: flex;
     justify-content: center;
 
     svg {
-      width: 70px;
-      height: 70px;
+      width: 50px;
+      height: 50px;
       color: $color_light_blue;
       transition: all 0.3s ease;
+    }
+
+    @include respond-to("md") {
+      margin-bottom: 2rem;
+
+      svg {
+        width: 70px;
+        height: 70px;
+      }
     }
   }
 
   &__title {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
     color: #ffffff;
+
+    @include respond-to("md") {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
   }
 
   &__description {

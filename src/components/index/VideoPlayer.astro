@@ -1,0 +1,126 @@
+---
+import { Image } from "astro:assets";
+import thumbnailImg from "../../assets/images/video-thumbnail.png";
+
+interface Props {
+  buttonGradient: "gold" | "blue" | "red";
+  videoSrc: string;
+  title: string;
+  description: string;
+}
+
+const { buttonGradient, videoSrc, title, description } = Astro.props;
+---
+
+<div class="video-player" data-video-src={videoSrc}>
+  <div class="video-player__container container">
+    <div class="video-player__card">
+      <Image 
+        src={thumbnailImg} 
+        alt="Thumbnail de Video de Danza CDAM" 
+        class="video-player__thumbnail" 
+      />
+      
+      <button 
+        class={`video-player__play-btn video-player__play-btn--${buttonGradient}`}
+        aria-label="Reproducir video"
+      >
+        <span class="video-player__play-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+        <div class="video-player__pulse"></div>
+        <div class="video-player__pulse"></div>
+      </button>
+    </div>
+
+    <div class="video-player__content">
+      <h3 class="video-player__title" set:html={title}></h3>
+      <p class="video-player__description">{description}</p>
+    </div>
+  </div>
+
+  <!-- Native Video Modal -->
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true">
+    <div class="video-modal__backdrop"></div>
+    <div class="video-modal__wrapper">
+      <button class="video-modal__close" aria-label="Cerrar modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="video-modal__video-container">
+        <video 
+          controls 
+          class="video-modal__video" 
+          id="modal-video"
+          preload="metadata"
+        >
+          Tu navegador no soporta el reproductor de video nativo.
+        </video>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initVideoPlayer() {
+    const players = document.querySelectorAll('.video-player');
+    
+    players.forEach(player => {
+      const p = player as HTMLElement;
+      if (p.dataset.initialized) return;
+      p.dataset.initialized = 'true';
+
+      const playBtn = p.querySelector('.video-player__play-btn');
+      const modal = p.querySelector('.video-modal') as HTMLElement;
+      const closeBtn = p.querySelector('.video-modal__close');
+      const backdrop = p.querySelector('.video-modal__backdrop');
+      const video = p.querySelector('#modal-video') as HTMLVideoElement;
+      const videoSrc = p.dataset.videoSrc;
+
+      if (!playBtn || !modal || !video || !videoSrc) return;
+
+      const openModal = () => {
+        // Set source
+        video.src = videoSrc;
+        video.load();
+        
+        // Open modal
+        modal.classList.add('video-modal--active');
+        document.body.classList.add('no-scroll');
+        
+        // Auto play
+        video.play().catch(err => {
+          console.log("Auto-play blocked or failed:", err);
+        });
+      };
+
+      const closeModal = () => {
+        modal.classList.remove('video-modal--active');
+        document.body.classList.remove('no-scroll');
+        
+        // Stop playback and unload
+        video.pause();
+        video.src = '';
+      };
+
+      playBtn.addEventListener('click', openModal);
+      closeBtn?.addEventListener('click', closeModal);
+      backdrop?.addEventListener('click', closeModal);
+
+      // Close modal on ESC key
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('video-modal--active')) {
+          closeModal();
+        }
+      });
+    });
+  }
+
+  // Run on load and View Transitions reload
+  initVideoPlayer();
+  document.addEventListener('astro:page-load', initVideoPlayer);
+</script>

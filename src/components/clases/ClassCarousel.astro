@@ -1,109 +1,83 @@
 ---
 import { Image } from "astro:assets";
-
-import imgSlide1 from "../../assets/images/gallery-1.png";
-import imgSlide2 from "../../assets/images/gallery-2.png";
-import imgSlide3 from "../../assets/images/gallery-3.png";
-
+import { slides } from "../../data/classesData";
 import ButtonGradient from "../shared/ButtonGradient.astro";
-
-interface Slide {
-    title: string;
-    description: string;
-    image: ImageMetadata;
-}
-
-const slides: Slide[] = [
-    {
-        title: "Título de la clase 1",
-        description:
-            "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution",
-        image: imgSlide1,
-    },
-
-    {
-        title: "Clase Avanzada ",
-        description:
-            "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution",
-        image: imgSlide2,
-    },
-
-    {
-        title: "Clase Profesional",
-        description:
-            "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution",
-        image: imgSlide3,
-    },
-];
 ---
 
 <section class="class-carousel">
-    <div class="class-carousel__content">
-        <!-- LEFT -->
-        <div class="class-carousel__left">
-            <div class="class-carousel__slides">
-                <div class="class-carousel__track">
-                    {
-                        slides.map((slide) => (
-                            <article class="class-slide">
-                                <h2>{slide.title}</h2>
-
-                                <p>{slide.description}</p>
-
-                                <ButtonGradient
-                                    label="Conoce nuestra historia"
-                                    link="/nosotros"
-                                />
-                            </article>
-                        ))
-                    }
-                </div>
-            </div>
-
-            <!-- NAVIGATION -->
-            <div class="class-carousel__navigation">
-                <button
-                    class="carousel-arrow carousel-prev"
-                    aria-label="Previous Slide"
-                >
-                    ➜
-                </button>
-
-                <div class="carousel-dots">
-                    {
-                        slides.map((_, index) => (
-                            <button
-                                class={`carousel-dot ${index === 0 ? "active" : ""}`}
-                                data-dot={index}
-                                aria-label={`Go to slide ${index + 1}`}
-                            />
-                        ))
-                    }
-                </div>
-
-                <button
-                    class="carousel-arrow carousel-next"
-                    aria-label="Next Slide"
-                >
-                    ➜
-                </button>
-            </div>
+    <div class="container">
+        <div class="classes-grid__header">
+            <h2 class="classes-grid__title">Nuestras <span class="text-gradient-accent">Clases</span></h2>
+            <p>Encuentra el estilo que resuene con tu ritmo interno.</p>
         </div>
 
-        <!-- RIGHT -->
-        <div class="class-carousel__images">
-            {
-                slides.map((slide, index) => (
-                    <Image
-                        src={slide.image}
-                        alt={slide.title}
-                        class={`class-image ${index === 0 ? "active" : ""}`}
-                        data-image={index}
-                        width={500}
-                        height={600}
-                    />
-                ))
-            }
+        <div class="class-carousel__content">
+            <!-- LEFT -->
+            <div class="class-carousel__left">
+                <div class="class-carousel__slides">
+                    <div class="class-carousel__track">
+                        {
+                            slides.map((slide) => (
+                                <article class="class-slide">
+                                    <h2>{slide.title}</h2>
+
+                                    <p>{slide.description}</p>
+
+                                    <ButtonGradient
+                                        label="Saber más"
+                                        link={`/clases/${slide.slug}`}
+                                    />
+                                </article>
+                            ))
+                        }
+                    </div>
+                </div>
+
+                <!-- NAVIGATION -->
+                <div class="class-carousel__navigation">
+                    <button
+                        class="carousel-arrow carousel-prev"
+                        aria-label="Previous Slide"
+                    >
+                        ➜
+                    </button>
+
+                    <div class="carousel-dots">
+                        {
+                            slides.map((_, index) => (
+                                <button
+                                    class={`carousel-dot ${index === 0 ? "active" : ""}`}
+                                    data-dot={index}
+                                    aria-label={`Go to slide ${index + 1}`}
+                                />
+                            ))
+                        }
+                    </div>
+
+                    <button
+                        class="carousel-arrow carousel-next"
+                        aria-label="Next Slide"
+                    >
+                        ➜
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="class-carousel__images">
+                {
+                    slides.map((slide, index) => (
+                        <Image
+                            src={slide.image}
+                            alt={slide.title}
+                            class={`class-image ${index === 0 ? "active" : ""}`}
+                            data-image={index}
+                            width={500}
+                            height={600}
+                        />
+                    ))
+                }
+            </div>
         </div>
     </div>
 </section>
@@ -158,13 +132,14 @@ const slides: Slide[] = [
         const AUTO_PLAY_DELAY = 9000;
 
         function updateCarousel(index: number): void {
-            const slideHeight = slides[0].offsetHeight;
-
             if (!track || slides.length === 0 || images.length === 0) {
                 return;
             }
 
-            const safeTrack = track;
+            const slideHeight = slides[0].offsetHeight;
+
+            // Traduce el track verticalmente según el slide actual
+            track.style.transform = `translateY(-${index * slideHeight}px)`;
 
             // IMAGES
             images.forEach((image) => {
@@ -235,24 +210,28 @@ const slides: Slide[] = [
             });
         });
 
+        const handleResize = () => {
+            updateCarousel(current);
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        // CLEANUP
+        const cleanup = () => {
+            clearInterval(carouselInterval);
+            window.removeEventListener("resize", handleResize);
+        };
+
+        document.addEventListener("astro:before-swap", cleanup, { once: true });
+
         // INIT
         updateCarousel(0);
 
         startAutoplay();
     }
 
-    // INITIAL LOAD
-    initClassCarousel();
-
     // ASTRO VIEW TRANSITIONS
     document.addEventListener("astro:page-load", (): void => {
-        clearInterval(carouselInterval);
-
         initClassCarousel();
-    });
-
-    // CLEANUP
-    document.addEventListener("astro:before-swap", (): void => {
-        clearInterval(carouselInterval);
     });
 </script>

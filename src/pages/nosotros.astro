@@ -11,6 +11,7 @@ import InstructorList from "../components/clases/InstructorList.astro";
 import Gallery from "../components/index/Gallery.astro";
 import Footer from "../components/shared/Footer.astro";
 import SpotlightSection from "../components/shared/SpotlightSection.astro";
+import GalleryCollage from "../components/index/GalleryCollage.astro";
 ---
 
 <Layout title="Nosotros | CDAM">
@@ -30,6 +31,10 @@ import SpotlightSection from "../components/shared/SpotlightSection.astro";
 		</SpotlightSection>
 
 		<Values />
+
+		<SpotlightSection>
+			<GalleryCollage />
+		</SpotlightSection>
 
 		<SpotlightSection>
 			<ContactSection />

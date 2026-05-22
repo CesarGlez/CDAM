@@ -9,17 +9,17 @@ import Footer from "../components/shared/Footer.astro";
 import SpotlightSection from "../components/shared/SpotlightSection.astro";
 import ContactSection from "../components/nosotros/ContactSection.astro";
 import ClassCarousel from "../components/clases/ClassCarousel.astro";
+import Benefits from "../components/clases/Benefits.astro";
+import TrialClassSteps from "../components/index/TrialClassSteps.astro";
 ---
 
 <Layout title="Clases | CDAM">
 	<Navbar />
 	<main>
-		<SpotlightSection>
-			<Hero
-				title="Aprende a <span class='text-gradient'>Bailar</span>"
-				subtitle="Tu camino artístico empieza aquí"
-			/>
-		</SpotlightSection>
+		<Hero
+			title="Aprende a <span class='text-gradient'>Bailar</span>"
+			subtitle="Tu camino artístico empieza aquí"
+		/>
 
 		<SpotlightSection>
 			<ClassesIntro />
@@ -28,11 +28,12 @@ import ClassCarousel from "../components/clases/ClassCarousel.astro";
 		<ClassCarousel />
 
 		<SpotlightSection>
-			<ClassesGrid />
+			<Benefits />
 		</SpotlightSection>
 
 		<SpotlightSection>
-			<ContactSection />
+			<!-- <ContactSection /> -->
+			<TrialClassSteps />
 		</SpotlightSection>
 	</main>
 	<Footer />

@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import imgMain from "../../assets/images/instructors.png";
+import imgFull from "../../assets/images/about.png";
+import img1 from "../../assets/images/gallery-1.png";
+import img2 from "../../assets/images/gallery-2.png";
+import img3 from "../../assets/images/gallery-3.png";
+import img4 from "../../assets/images/gallery-4.png";
+---
+
+<section class="gallery-collage">
+  <div class="container gallery-collage__container">
+    <div class="gallery-collage__grid">
+      <div class="gallery-collage__main">
+        <div class="gallery-collage__img-wrapper">
+          <Image src={imgMain} alt="CDAM Main" class="gallery-collage__img" />
+        </div>
+      </div>
+
+      <div class="gallery-collage__side">
+        <div class="gallery-collage__img-wrapper">
+          <Image src={img1} alt="Gallery 1" class="gallery-collage__img" />
+        </div>
+        <div class="gallery-collage__img-wrapper">
+          <Image src={img2} alt="Gallery 2" class="gallery-collage__img" />
+        </div>
+        <div class="gallery-collage__img-wrapper">
+          <Image src={img3} alt="Gallery 3" class="gallery-collage__img" />
+        </div>
+        <div class="gallery-collage__img-wrapper">
+          <Image src={img4} alt="Gallery 4" class="gallery-collage__img" />
+        </div>
+      </div>
+
+      <div class="gallery-collage__full">
+        <div class="gallery-collage__img-wrapper">
+          <Image src={imgFull} alt="CDAM Full" class="gallery-collage__img" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

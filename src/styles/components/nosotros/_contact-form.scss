@@ -1,0 +1,119 @@
+@import '../../abstracts/variables';
+@import '../../abstracts/mixins';
+
+.contact-form-card {
+  @include glass(0.05, 30px);
+  border-radius: 30px;
+  padding: 2rem;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  @include respond-to('md') {
+    padding: 3rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba($color_light_blue, 0.08) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: left;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @include respond-to('md') {
+      &--two-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__label {
+    @include poppins-medium;
+    font-size: 0.95rem;
+    color: $color-text;
+  }
+
+  &__input,
+  &__textarea {
+    @include roboto-regular;
+    width: 100%;
+    background: #090b15;
+    border: 1px solid #1a1e35;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    color: $color-text;
+    font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+
+    &::placeholder {
+      color: rgba($color-text, 0.35);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color_light_blue;
+      box-shadow: 0 0 12px rgba($color_light_blue, 0.25);
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+  }
+
+  &__submit-btn {
+    @include poppins-bold;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: $gradient-blue-light;
+    color: $color-text;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba($color_light_blue, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba($color_light_blue, 0.35);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &__submit-icon {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -1,0 +1,211 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/shared/Navbar.astro";
+import Footer from "../../components/shared/Footer.astro";
+import CTA from "../../components/shared/CTA.astro";
+import SpotlightSection from "../../components/shared/SpotlightSection.astro";
+import { Image } from "astro:assets";
+import { slides } from "../../data/classesData";
+
+export async function getStaticPaths() {
+  return slides.map((slide) => ({
+    params: { clase: slide.slug },
+    props: { slide },
+  }));
+}
+
+const { slide } = Astro.props;
+const { title, full_info, image, gallery } = slide;
+---
+
+<Layout title={`${title} | CDAM`} description={slide.description}>
+  <Navbar />
+  <main class="class-detail-page">
+    <!-- BREADCRUMBS -->
+    <nav class="breadcrumbs">
+      <div class="container">
+        <a href="/" class="breadcrumbs__link">Inicio</a>
+        <span class="breadcrumbs__separator">/</span>
+        <a href="/clases" class="breadcrumbs__link">Clases</a>
+        <span class="breadcrumbs__separator">/</span>
+        <span class="breadcrumbs__current">{title}</span>
+      </div>
+    </nav>
+
+    <!-- CLASS MAIN DETAILS -->
+    <SpotlightSection>
+      <section class="class-info">
+        <div class="container class-info__grid">
+          <!-- LEFT: Title and detailed texts -->
+          <div class="class-info__content">
+            <h1 class="class-info__title">
+              <span class="text-gradient-blue">{title}</span>
+            </h1>
+            <div class="class-info__text-block">
+              {full_info.map((paragraph) => (
+                <p class="class-info__text">{paragraph}</p>
+              ))}
+            </div>
+          </div>
+
+          <!-- RIGHT: Circular image -->
+          <div class="class-info__media">
+            <div class="class-info__circle-wrapper">
+              <div class="class-info__circle-outline"></div>
+              <div class="class-info__image-container">
+                <Image
+                  src={image}
+                  alt={title}
+                  class="class-info__image"
+                  width={500}
+                  height={500}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </SpotlightSection>
+
+    <!-- GALLERY CAROUSEL SECTION -->
+    <SpotlightSection>
+      <section class="class-gallery">
+        <div class="container">
+          <div class="class-gallery__header">
+            <h2 class="class-gallery__title">Galería de la <span class="text-gradient-blue">Clase</span></h2>
+            <p class="class-gallery__subtitle">Explora momentos y dinámicas capturadas en acción.</p>
+          </div>
+
+          <div class="gallery-carousel">
+            <!-- Selected Image (Index actual) -->
+            <div class="gallery-carousel__main">
+              {gallery.map((img, index) => (
+                <Image
+                  src={img}
+                  alt={`Galería de ${title} - Imagen ${index + 1}`}
+                  class={`gallery-carousel__main-img ${index === 0 ? "active" : ""}`}
+                  data-index={index}
+                  width={600}
+                  height={600}
+                />
+              ))}
+            </div>
+
+            <!-- Navigation: Arrows and Thumbnail Dots -->
+            <div class="gallery-carousel__navigation">
+              <button class="gallery-arrow gallery-prev" aria-label="Anterior">
+                ➜
+              </button>
+
+              <div class="gallery-thumbnails">
+                {gallery.map((img, index) => (
+                  <button
+                    class={`gallery-thumbnail ${index === 0 ? "active" : ""}`}
+                    data-thumbnail={index}
+                    aria-label={`Mostrar imagen ${index + 1}`}
+                  >
+                    <Image
+                      src={img}
+                      alt={`Miniatura ${index + 1}`}
+                      width={80}
+                      height={80}
+                      class="gallery-thumbnail__img"
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <button class="gallery-arrow gallery-next" aria-label="Siguiente">
+                ➜
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </SpotlightSection>
+
+    <!-- STRATEGIC CTA INTEGRATION -->
+    <SpotlightSection>
+      <CTA gradient="blue-light" />
+    </SpotlightSection>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  function initGalleryCarousel(): void {
+    const carousels = document.querySelectorAll(".gallery-carousel");
+
+    carousels.forEach((carousel) => {
+      // Avoid double initialization
+      if (carousel.getAttribute("data-initialized") === "true") {
+        return;
+      }
+      carousel.setAttribute("data-initialized", "true");
+
+      const mainImages = carousel.querySelectorAll(
+        ".gallery-carousel__main-img"
+      ) as NodeListOf<HTMLElement>;
+      const thumbnails = carousel.querySelectorAll(
+        ".gallery-thumbnail"
+      ) as NodeListOf<HTMLButtonElement>;
+      const prevBtn = carousel.querySelector(
+        ".gallery-prev"
+      ) as HTMLButtonElement | null;
+      const nextBtn = carousel.querySelector(
+        ".gallery-next"
+      ) as HTMLButtonElement | null;
+
+      if (mainImages.length === 0) return;
+
+      let currentIndex = 0;
+
+      function updateGallery(index: number): void {
+        currentIndex = index;
+
+        mainImages.forEach((img, i) => {
+          if (i === currentIndex) {
+            img.classList.add("active");
+          } else {
+            img.classList.remove("active");
+          }
+        });
+
+        thumbnails.forEach((thumb, i) => {
+          if (i === currentIndex) {
+            thumb.classList.add("active");
+          } else {
+            thumb.classList.remove("active");
+          }
+        });
+      }
+
+      prevBtn?.addEventListener("click", () => {
+        let index = currentIndex - 1;
+        if (index < 0) {
+          index = mainImages.length - 1;
+        }
+        updateGallery(index);
+      });
+
+      nextBtn?.addEventListener("click", () => {
+        let index = currentIndex + 1;
+        if (index >= mainImages.length) {
+          index = 0;
+        }
+        updateGallery(index);
+      });
+
+      thumbnails.forEach((thumb, index) => {
+        thumb.addEventListener("click", () => {
+          updateGallery(index);
+        });
+      });
+    });
+  }
+
+  // Handle initialization on page load and view transitions
+  document.addEventListener("astro:page-load", (): void => {
+    initGalleryCarousel();
+  });
+</script>

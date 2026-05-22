@@ -36,6 +36,11 @@
     margin-bottom: $spacing-md;
   }
 
+  &__header {
+    margin-bottom: 2.5rem;
+    max-width: 800px;
+  }
+
   &__cta-container {
     display: flex;
     align-items: stretch;
@@ -44,7 +49,7 @@
     height: 100%;
 
     @include respond-to("md") {
-      align-items: center;
+      align-items: flex-start;
     }
   }
 }

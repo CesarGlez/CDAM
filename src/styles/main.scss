@@ -23,7 +23,8 @@
 @import "components/index/stats";
 @import "components/index/about";
 @import "components/index/multidisciplinary";
-@import "components/index/visual-break";
+@import "components/index/video-player";
+@import "components/index/gallery-collage";
 @import "components/index/gallery";
 @import "components/index/trial-class-steps";
 
@@ -32,9 +33,14 @@
 @import "components/nosotros/mission-vision";
 @import "components/nosotros/values";
 @import "components/nosotros/contact-section";
+@import "components/nosotros/contact-form";
 
 // Classes Page Components
-@import "components/clases/carrousel";
+@import "components/clases/carousel";
 @import "components/clases/instructors";
 @import "components/clases/classes-grid";
 @import "components/clases/classes-intro";
+@import "components/clases/class-detail";
+@import "components/clases/benefits";
+
+@import "components/contacto/contacto";

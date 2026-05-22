@@ -1,9 +1,9 @@
-@import '../../abstracts/variables';
-@import '../../abstracts/mixins';
+@import "../../abstracts/variables";
+@import "../../abstracts/mixins";
 
 .multidisciplinary {
   padding: $spacing-xl 0;
-  background: linear-gradient(to bottom, $color-bg 0%, $color_red 40%, $color_red 60%, $color-bg 100%);
+  background: linear-gradient(to bottom, $color-bg 0%, $color_blue 40%, $color_blue 60%, $color-bg 100%);
   overflow: hidden;
 
   &__grid {
@@ -12,7 +12,7 @@
     gap: 4rem;
     align-items: center;
 
-    @include respond-to('lg') {
+    @include respond-to("lg") {
       grid-template-columns: 1fr 1fr;
     }
   }
@@ -37,7 +37,7 @@
     position: relative;
     order: -1; // Image first on mobile
 
-    @include respond-to('lg') {
+    @include respond-to("lg") {
       order: 1; // Image second on desktop (right side)
     }
   }

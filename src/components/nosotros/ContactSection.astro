@@ -1,24 +1,35 @@
 ---
 import CTA from "../shared/CTA.astro";
+import ContactForm from "./ContactForm.astro";
+
+interface Props {
+  useForm?: boolean;
+}
+
+const { useForm = false } = Astro.props;
 ---
 
-<section class="contact-section">
+<section class="contact-section" id="contact">
   <div class="container">
+    <!-- Header/Intro -->
+
+    <div class="contact-section__header">
+      <h2 class="contact-section__title">
+        ¿Listo para bailar con <span class="text-gradient-blue">nosotros</span>?
+      </h2>
+      <p class="contact-section__text">
+        Ya sea que quieras formar parte de nuestro grupo, contratar una
+        presentación o simplemente conocer más sobre nuestra cultura, estamos
+        aquí para ti.
+      </p>
+    </div>
+
     <div class="contact-section__grid">
       <!-- Left Column: Info & Schedules -->
       <div class="contact-section__info">
-        <h2 class="contact-section__title">
-          ¿Listo para bailar con <span class="text-gradient-blue">nosotros</span>?
-        </h2>
-        <p class="contact-section__text">
-          Ya sea que quieras formar parte de nuestro grupo, contratar una
-          presentación o simplemente conocer más sobre nuestra cultura, estamos
-          aquí para ti.
-        </p>
-
         <div class="contact-cards">
           <!-- Email Card -->
-          <!-- <div class="contact-card">
+          <div class="contact-card">
             <div class="contact-card__icon contact-card__icon--email">
               <svg
                 viewBox="0 0 24 24"
@@ -34,11 +45,11 @@ import CTA from "../shared/CTA.astro";
             </div>
             <div class="contact-card__content">
               <span class="contact-card__label">Email</span>
-              <a href="mailto:info@condormalku.com" class="contact-card__value"
-                >info@condormalku.com</a
+              <a href="mailto:info@cdam.com" class="contact-card__value"
+                >info@cdam.com</a
               >
             </div>
-          </div> -->
+          </div>
 
           <!-- Phone Card -->
           <div class="contact-card">
@@ -121,7 +132,7 @@ import CTA from "../shared/CTA.astro";
                 </svg>
               </div>
               <div class="schedule-card__details">
-                <span class="schedule-card__days">Martes y Jueves</span>
+                <span class="schedule-card__days">Martes y Miércoles</span>
                 <span class="schedule-card__hours">7:00 PM - 9:00 PM</span>
               </div>
             </div>
@@ -133,9 +144,15 @@ import CTA from "../shared/CTA.astro";
         </div>
       </div>
 
-      <!-- Right Column: CTA -->
+      <!-- Right Column: CTA or Form -->
       <div class="contact-section__cta-container">
-        <CTA isCardOnly={true} gradient="blue-light" />
+        {
+          useForm ? (
+            <ContactForm />
+          ) : (
+            <CTA isCardOnly={true} gradient="blue-light" />
+          )
+        }
       </div>
     </div>
   </div>

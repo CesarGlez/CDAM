@@ -1,5 +1,5 @@
-@import '../../abstracts/variables';
-@import '../../abstracts/mixins';
+@import "../../abstracts/variables";
+@import "../../abstracts/mixins";
 
 .mv {
   padding: $spacing-xl 0;
@@ -10,7 +10,7 @@
     flex-direction: column;
     gap: 4rem;
 
-    @include respond-to('lg') {
+    @include respond-to("lg") {
       gap: 6rem;
     }
   }
@@ -21,23 +21,17 @@
     gap: 3rem;
     align-items: stretch;
 
-
-
-
-
-    @include respond-to('lg') {
+    @include respond-to("lg") {
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
     }
 
     &--reverse {
-      @include respond-to('lg') {
+      @include respond-to("lg") {
         .split-wrapper {
           order: -1;
         }
       }
     }
   }
-
-
 }

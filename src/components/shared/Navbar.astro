@@ -1,20 +1,122 @@
 ---
+const pathname = Astro.url.pathname;
+const currentPath = pathname.replace(/\/$/, "");
 ---
-<nav class="navbar">
+
+<nav class="navbar" transition:persist="navbar">
   <div class="container navbar__content">
     <a href="/" class="navbar__logo">
-      CONDOR<span>MALKU</span>
+      <span class="navbar__logo-main">CDAM</span>
+      <span class="navbar__logo-sub">Centro de Danza Alejandra Maya</span>
     </a>
-    
+
     <ul class="navbar__links">
-      <li><a href="/">Inicio</a></li>
-      <li><a href="/nosotros">Nosotros</a></li>
-      <li><a href="/clases">Clases</a></li>
-      <li><a href="#contact">Contacto</a></li>
+      <li class="navbar__mobile-logo-container">
+        <a href="/" class="navbar__logo navbar__logo--mobile-menu">
+          <span class="navbar__logo-main">CDAM</span>
+          <span class="navbar__logo-sub">Centro de Danza Alejandra Maya</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="/"
+          class={currentPath === "" || currentPath === "/index.html"
+            ? "active"
+            : ""}
+        >
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a href="/nosotros" class={currentPath === "/nosotros" ? "active" : ""}>
+          Nosotros
+        </a>
+      </li>
+      <li>
+        <a
+          href="/clases"
+          class={currentPath.startsWith("/clases") ? "active" : ""}
+        >
+          Clases
+        </a>
+      </li>
+      <li>
+        <a href="/contacto" class={currentPath === "/contacto" ? "active" : ""}>
+          Contacto
+        </a>
+      </li>
     </ul>
 
-    <div class="navbar__actions">
-      <a href="#join" class="btn btn--primary">Unirse</a>
+    <!-- Desktop Social Media Icons -->
+    <div class="navbar__socials">
+      <a
+        href="https://instagram.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-instagram"
+        >
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+      <a
+        href="https://facebook.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-facebook"
+        >
+          <path
+            d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+          ></path>
+        </svg>
+      </a>
+      <a
+        href="https://tiktok.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="TikTok"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-tiktok"
+        >
+          <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+          <path d="M9 12v6a4 4 0 1 1-4-4"></path>
+        </svg>
+      </a>
     </div>
 
     <button class="navbar__toggle" aria-label="Toggle menu">
@@ -26,34 +128,97 @@
 </nav>
 
 <script>
-  const toggle = document.querySelector('.navbar__toggle');
-  const links = document.querySelector('.navbar__links');
-  
-  toggle?.addEventListener('click', () => {
-    links?.classList.toggle('active');
-    toggle?.classList.toggle('active');
-  });
+  function initNavbar(): void {
+    const navbar = document.querySelector(".navbar") as HTMLElement;
+    if (!navbar) return;
 
-  let lastScrollY = window.scrollY;
-  const navbar = document.querySelector('.navbar');
+    // 1. Update active class dynamically on page load/transition
+    updateActiveLinks();
 
-  window.addEventListener('scroll', () => {
-    const currentScrollY = window.scrollY;
-
-    // Smart Navbar: Hide on scroll down, show on scroll up
-    if (currentScrollY > lastScrollY && currentScrollY > 100) {
-      navbar?.classList.add('navbar--hidden');
-    } else {
-      navbar?.classList.remove('navbar--hidden');
+    // 2. Prevent duplicate initialization for persisted elements
+    if (navbar.dataset.initialized === "true") {
+      return;
     }
+    navbar.dataset.initialized = "true";
 
-    // Background style on scroll
-    if (currentScrollY > 50) {
-      navbar?.classList.add('scrolled');
-    } else {
-      navbar?.classList.remove('scrolled');
-    }
+    const toggle = document.querySelector(".navbar__toggle");
+    const links = document.querySelector(".navbar__links");
 
-    lastScrollY = currentScrollY;
-  });
+    toggle?.addEventListener("click", () => {
+      const isActive = links?.classList.toggle("active");
+      toggle?.classList.toggle("active");
+
+      if (isActive) {
+        document.body.classList.add("no-scroll");
+      } else {
+        document.body.classList.remove("no-scroll");
+      }
+    });
+
+    // Close menu when clicking a link
+    const navLinks = document.querySelectorAll(".navbar__links a");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        links?.classList.remove("active");
+        toggle?.classList.remove("active");
+        document.body.classList.remove("no-scroll");
+      });
+    });
+
+    // Handle back/swap transitions cleanup
+    document.addEventListener("astro:before-swap", () => {
+      document.body.classList.remove("no-scroll");
+    });
+
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+      const currentScrollY = window.scrollY;
+
+      // Smart Navbar: Hide on scroll down, show on scroll up
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        navbar.classList.add("navbar--hidden");
+      } else {
+        navbar.classList.remove("navbar--hidden");
+      }
+
+      // Background style on scroll
+      if (currentScrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+
+      lastScrollY = currentScrollY;
+    });
+  }
+
+  function updateActiveLinks(): void {
+    const pathname = window.location.pathname;
+    const currentPath = pathname.replace(/\/$/, "");
+
+    const navLinks = document.querySelectorAll(".navbar__links a");
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href");
+      // Skip the logo link and anchor-only links (like #contact)
+      if (link.classList.contains("navbar__logo") || href?.startsWith("#"))
+        return;
+
+      let isActive = false;
+      if (href === "/" || href === "") {
+        isActive = currentPath === "" || currentPath === "/index.html";
+      } else if (href) {
+        isActive = currentPath.startsWith(href);
+      }
+
+      if (isActive) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+    });
+  }
+
+  // Support View Transitions
+  document.addEventListener("astro:page-load", initNavbar);
 </script>
