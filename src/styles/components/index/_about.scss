@@ -1,3 +1,14 @@
+@keyframes slide-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .about {
   padding: $spacing-lg 0;
 
@@ -44,5 +55,19 @@
 
   &__cta {
     margin-top: 2rem;
+  }
+
+  // --- Scroll animation ---
+  &__content {
+    opacity: 0;
+    transform: translateX(60px);
+    transition:
+      opacity 0.75s ease,
+      transform 0.75s ease;
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
 }

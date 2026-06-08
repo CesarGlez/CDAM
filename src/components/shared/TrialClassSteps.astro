@@ -43,8 +43,8 @@ const steps = [
 
     <div class="trial-steps__grid">
       {
-        steps.map((step) => (
-          <div class="trial-card">
+        steps.map((step, index) => (
+          <div class="trial-card" data-index={index}>
             <div class="trial-card__number">{step.number}</div>
             <div class="trial-card__body">
               <div class="trial-card__icon">
@@ -106,3 +106,33 @@ const steps = [
     <CTA gradient="blue-light" />
   </div>
 </section>
+
+<script>
+  function initTrialCardsAnimation() {
+    const cards = document.querySelectorAll<HTMLElement>(".trial-card");
+    if (!cards.length) return;
+
+    // Resetea todas las cards para re-animar en cada visita
+    cards.forEach((card) => {
+      card.classList.remove("is-visible");
+      const index = Number(card.dataset.index ?? 0);
+      card.style.setProperty("--card-delay", `${index * 0.3}s`);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.8 }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+  }
+
+  document.addEventListener("astro:page-load", initTrialCardsAnimation);
+</script>

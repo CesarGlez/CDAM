@@ -56,3 +56,37 @@ const visionImages = [imgAbout, imgInstructors, imgMain, img1];
     </div>
   </div>
 </section>
+
+<script>
+  function initMVAnimation() {
+    const blocks = document.querySelectorAll<HTMLElement>(".mv__block");
+    if (!blocks.length) return;
+
+    blocks.forEach((block) => {
+      // Resetea imágenes del bloque para re-animar en cada visita
+      const imgs = block.querySelectorAll<HTMLElement>(".split-img");
+      imgs.forEach((img, i) => {
+        img.classList.remove("is-visible");
+        img.style.setProperty("--img-delay", `${i * 0.15}s`);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const images =
+                entry.target.querySelectorAll<HTMLElement>(".split-img");
+              images.forEach((img) => img.classList.add("is-visible"));
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.7 }
+      );
+
+      observer.observe(block);
+    });
+  }
+
+  document.addEventListener("astro:page-load", initMVAnimation);
+</script>

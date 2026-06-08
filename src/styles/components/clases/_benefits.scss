@@ -88,6 +88,19 @@
     display: flex;
     gap: 1.25rem;
     align-items: flex-start;
+
+    // --- Scroll animation progresiva ---
+    opacity: 0;
+    transform: translateX(-40px);
+    transition:
+      opacity 0.55s ease,
+      transform 0.55s ease;
+    transition-delay: var(--item-delay, 0s);
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
 
   &__icon {

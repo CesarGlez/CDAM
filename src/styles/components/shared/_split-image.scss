@@ -23,3 +23,18 @@
   object-fit: cover;
   display: block;
 }
+
+// --- Scroll reveal: fade + zoom (solo en contexto MissionVision) ---
+.mv .split-img {
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  transition-delay: var(--img-delay, 0s);
+
+  &.is-visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -3,14 +3,11 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/shared/Navbar.astro";
 import Hero from "../components/shared/Hero.astro";
 import ClassesIntro from "../components/clases/ClassesIntro.astro";
-import ClassesGrid from "../components/clases/ClassesGrid.astro";
-import CTA from "../components/shared/CTA.astro";
 import Footer from "../components/shared/Footer.astro";
 import SpotlightSection from "../components/shared/SpotlightSection.astro";
-import ContactSection from "../components/nosotros/ContactSection.astro";
 import ClassCarousel from "../components/clases/ClassCarousel.astro";
 import Benefits from "../components/clases/Benefits.astro";
-import TrialClassSteps from "../components/index/TrialClassSteps.astro";
+import TrialClassSteps from "../components/shared/TrialClassSteps.astro";
 ---
 
 <Layout title="Clases | CDAM">
@@ -32,7 +29,6 @@ import TrialClassSteps from "../components/index/TrialClassSteps.astro";
 		</SpotlightSection>
 
 		<SpotlightSection>
-			<!-- <ContactSection /> -->
 			<TrialClassSteps />
 		</SpotlightSection>
 	</main>

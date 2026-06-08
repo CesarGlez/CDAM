@@ -49,3 +49,31 @@ const missionImages = [img1, img2, img3, img4];
     </div>
   </div>
 </section>
+
+<script>
+  function initMultidisciplinaryAnimation() {
+    const content = document.querySelector<HTMLElement>(
+      ".multidisciplinary__content"
+    );
+    if (!content) return;
+
+    // Resetea el estado para que vuelva a animar en cada visita
+    content.classList.remove("is-visible");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.7 }
+    );
+
+    observer.observe(content);
+  }
+
+  document.addEventListener("astro:page-load", initMultidisciplinaryAnimation);
+</script>

@@ -78,3 +78,37 @@ import benefitsImg from "../../assets/images/benefits.png";
     </div>
   </div>
 </section>
+
+<script>
+  function initBenefitsAnimation() {
+    const items = document.querySelectorAll<HTMLElement>(".benefits__item");
+    if (!items.length) return;
+
+    // Resetea para re-animar en cada visita
+    items.forEach((item, i) => {
+      item.classList.remove("is-visible");
+      item.style.setProperty("--item-delay", `${i * 0.15}s`);
+    });
+
+    const list = document.querySelector<HTMLElement>(".benefits__list");
+    if (!list) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const listItems =
+              entry.target.querySelectorAll<HTMLElement>(".benefits__item");
+            listItems.forEach((item) => item.classList.add("is-visible"));
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+
+    observer.observe(list);
+  }
+
+  document.addEventListener("astro:page-load", initBenefitsAnimation);
+</script>

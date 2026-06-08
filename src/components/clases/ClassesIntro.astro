@@ -34,3 +34,28 @@ const images = [img1, img2, img3, img4];
     <div class="classes-intro__image-container"></div>
   </div>
 </section>
+
+<script>
+  function initClassesIntroAnimation() {
+    const content = document.querySelector<HTMLElement>(".classes-intro__content");
+    if (!content) return;
+
+    content.classList.remove("is-visible");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.7 }
+    );
+
+    observer.observe(content);
+  }
+
+  document.addEventListener("astro:page-load", initClassesIntroAnimation);
+</script>

@@ -30,3 +30,24 @@ const {
     </div>
   </div>
 </section>
+
+<script>
+  function runHeroAnimation() {
+    const animated = document.querySelectorAll(
+      ".hero__subtitle, .hero__title, .hero__description"
+    );
+    animated.forEach((el) => {
+      // Quita la animación para forzar reflow
+      (el as HTMLElement).style.animation = "none";
+      (el as HTMLElement).style.opacity = "0";
+      // Fuerza el reflow del navegador
+      void (el as HTMLElement).offsetHeight;
+      // Restaura la animación (el CSS se encarga del delay)
+      (el as HTMLElement).style.animation = "";
+      (el as HTMLElement).style.opacity = "";
+    });
+  }
+
+  // Se ejecuta en la carga inicial y en cada navegación con View Transitions
+  document.addEventListener("astro:page-load", runHeroAnimation);
+</script>

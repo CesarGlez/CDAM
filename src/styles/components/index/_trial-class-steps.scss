@@ -41,6 +41,21 @@
   position: relative;
   transition: all 0.4s ease;
 
+  // --- Scroll reveal ---
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  transition-delay: var(--card-delay, 0s);
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
   &:hover {
     transform: translateY(-10px);
 
