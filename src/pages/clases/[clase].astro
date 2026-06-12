@@ -42,9 +42,11 @@ const { title, full_info, image, gallery } = slide;
               <span class="text-gradient-blue">{title}</span>
             </h1>
             <div class="class-info__text-block">
-              {full_info.map((paragraph) => (
-                <p class="class-info__text">{paragraph}</p>
-              ))}
+              {
+                full_info.map((paragraph) => (
+                  <p class="class-info__text">{paragraph}</p>
+                ))
+              }
             </div>
           </div>
 
@@ -72,23 +74,29 @@ const { title, full_info, image, gallery } = slide;
       <section class="class-gallery">
         <div class="container">
           <div class="class-gallery__header">
-            <h2 class="class-gallery__title">Galería de la <span class="text-gradient-blue">Clase</span></h2>
-            <p class="class-gallery__subtitle">Explora momentos y dinámicas capturadas en acción.</p>
+            <h2 class="class-gallery__title">
+              Galería de la <span class="text-gradient-blue">Clase</span>
+            </h2>
+            <p class="class-gallery__subtitle">
+              Explora momentos y dinámicas capturadas en acción.
+            </p>
           </div>
 
           <div class="gallery-carousel">
             <!-- Selected Image (Index actual) -->
             <div class="gallery-carousel__main">
-              {gallery.map((img, index) => (
-                <Image
-                  src={img}
-                  alt={`Galería de ${title} - Imagen ${index + 1}`}
-                  class={`gallery-carousel__main-img ${index === 0 ? "active" : ""}`}
-                  data-index={index}
-                  width={600}
-                  height={600}
-                />
-              ))}
+              {
+                gallery.map((img, index) => (
+                  <Image
+                    src={img}
+                    alt={`Galería de ${title} - Imagen ${index + 1}`}
+                    class={`gallery-carousel__main-img ${index === 0 ? "active" : ""}`}
+                    data-index={index}
+                    width={600}
+                    height={600}
+                  />
+                ))
+              }
             </div>
 
             <!-- Navigation: Arrows and Thumbnail Dots -->
@@ -98,21 +106,23 @@ const { title, full_info, image, gallery } = slide;
               </button>
 
               <div class="gallery-thumbnails">
-                {gallery.map((img, index) => (
-                  <button
-                    class={`gallery-thumbnail ${index === 0 ? "active" : ""}`}
-                    data-thumbnail={index}
-                    aria-label={`Mostrar imagen ${index + 1}`}
-                  >
-                    <Image
-                      src={img}
-                      alt={`Miniatura ${index + 1}`}
-                      width={80}
-                      height={80}
-                      class="gallery-thumbnail__img"
-                    />
-                  </button>
-                ))}
+                {
+                  gallery.map((img, index) => (
+                    <button
+                      class={`gallery-thumbnail ${index === 0 ? "active" : ""}`}
+                      data-thumbnail={index}
+                      aria-label={`Mostrar imagen ${index + 1}`}
+                    >
+                      <Image
+                        src={img}
+                        alt={`Miniatura ${index + 1}`}
+                        width={80}
+                        height={80}
+                        class="gallery-thumbnail__img"
+                      />
+                    </button>
+                  ))
+                }
               </div>
 
               <button class="gallery-arrow gallery-next" aria-label="Siguiente">
@@ -144,16 +154,16 @@ const { title, full_info, image, gallery } = slide;
       carousel.setAttribute("data-initialized", "true");
 
       const mainImages = carousel.querySelectorAll(
-        ".gallery-carousel__main-img"
+        ".gallery-carousel__main-img",
       ) as NodeListOf<HTMLElement>;
       const thumbnails = carousel.querySelectorAll(
-        ".gallery-thumbnail"
+        ".gallery-thumbnail",
       ) as NodeListOf<HTMLButtonElement>;
       const prevBtn = carousel.querySelector(
-        ".gallery-prev"
+        ".gallery-prev",
       ) as HTMLButtonElement | null;
       const nextBtn = carousel.querySelector(
-        ".gallery-next"
+        ".gallery-next",
       ) as HTMLButtonElement | null;
 
       if (mainImages.length === 0) return;

@@ -1,32 +1,60 @@
 ---
+import { Image } from "astro:assets";
+import { getLang, useTranslations } from "../../i18n/utils";
+
 interface Props {
   title?: string;
   subtitle?: string;
+  description?: string;
+  mediaType?: "image" | "video" | "none";
+  bgImage?: string | any;
+  bgVideo?: string;
 }
 
+const lang = getLang(Astro.currentLocale, Astro.url);
+const t = useTranslations(lang);
+
 const {
-  title = "Eleva tu <span class='text-gradient'>Espíritu</span> a través de la <span class='text-gradient-accent'>Danza</span>",
-  subtitle = "Bienvenido a la comunidad",
+  title = t("index.hero.title"),
+  subtitle = t("index.hero.subtitle"),
+  description = t("index.hero.description"),
+  mediaType = "none",
+  bgImage,
+  bgVideo,
 } = Astro.props;
 ---
 
 <section class="hero">
-  <div class="hero__glow hero__glow--1"></div>
-  <div class="hero__glow hero__glow--2"></div>
+  {mediaType === "image" && bgImage && (
+    <>
+      {typeof bgImage === "string" ? (
+        <img src={bgImage} alt="Hero Background" class="hero__media" />
+      ) : (
+        <Image src={bgImage} alt="Hero Background" class="hero__media" />
+      )}
+      <div class="hero__overlay" />
+    </>
+  )}
+
+  {mediaType === "video" && bgVideo && (
+    <>
+      <video src={bgVideo} autoplay loop muted playsinline class="hero__media" />
+      <div class="hero__overlay" />
+    </>
+  )}
+
+  {mediaType === "none" && (
+    <>
+      <div class="hero__glow hero__glow--1" />
+      <div class="hero__glow hero__glow--2" />
+    </>
+  )}
 
   <div class="container hero__content">
     <div class="hero__text">
       <span class="hero__subtitle">{subtitle}</span>
       <h1 class="hero__title" set:html={title} />
-      <p class="hero__description">
-        En CDAM, fusionamos la tradición con la innovación para crear
-        experiencias únicas de movimiento y expresión artística.
-      </p>
-
-      <!-- <div class="hero__btns">
-        <a href="/clases" class="btn btn--primary">Ver Clases</a>
-        <a href="/nosotros" class="btn btn--outline">Conoce Más</a>
-      </div> -->
+      <p class="hero__description">{description}</p>
     </div>
   </div>
 </section>
@@ -34,7 +62,7 @@ const {
 <script>
   function runHeroAnimation() {
     const animated = document.querySelectorAll(
-      ".hero__subtitle, .hero__title, .hero__description"
+      ".hero__subtitle, .hero__title, .hero__description",
     );
     animated.forEach((el) => {
       // Quita la animación para forzar reflow

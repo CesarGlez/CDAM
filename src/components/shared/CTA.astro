@@ -14,38 +14,76 @@ const message =
 const waLink = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 ---
 
-{isCardOnly ? (
-  <div class="cta cta--card-only">
-    <div class:list={["cta__card", gradient === "blue-light" && "cta__card--blue-light"]}>
-      <h2 class="cta__title">
-        ¿Listo para empezar tu <span class={gradient === "blue-light" ? "text-gradient-blue" : "text-gradient-accent"}>Viaje</span>?
-      </h2>
-      <p>
-        Únete a CDAM hoy mismo y descubre el poder del movimiento. Tu primera
-        clase de prueba es totalmente gratuita.
-      </p>
-      <div class="cta__action">
-        <ButtonSolid label="Agendar clase de prueba" link={waLink} gradient={gradient} />
-      </div>
-    </div>
-  </div>
-) : (
-  <section class="cta" id="join">
-    <div class="container">
-      <div class:list={["cta__card", gradient === "blue-light" && "cta__card--blue-light"]}>
+{
+  isCardOnly ? (
+    <div class="cta cta--card-only">
+      <div
+        class:list={[
+          "cta__card",
+          gradient === "blue-light" && "cta__card--blue-light",
+        ]}
+      >
         <h2 class="cta__title">
-          ¿Listo para empezar tu <span class={gradient === "blue-light" ? "text-gradient-blue" : "text-gradient-accent"}>Viaje</span>?
+          ¿Listo para empezar tu{" "}
+          <span
+            class={
+              gradient === "blue-light"
+                ? "text-gradient-blue"
+                : "text-gradient-accent"
+            }
+          >
+            Viaje
+          </span>
+          ?
         </h2>
         <p>
           Únete a CDAM hoy mismo y descubre el poder del movimiento. Tu primera
           clase de prueba es totalmente gratuita.
         </p>
         <div class="cta__action">
-          <ButtonSolid label="Agendar clase de prueba" link={waLink} gradient={gradient} />
+          <ButtonSolid
+            label="Agendar clase de prueba"
+            link={waLink}
+            gradient={gradient}
+          />
         </div>
       </div>
     </div>
-  </section>
-)}
-
-
+  ) : (
+    <section class="cta" id="join">
+      <div class="container">
+        <div
+          class:list={[
+            "cta__card",
+            gradient === "blue-light" && "cta__card--blue-light",
+          ]}
+        >
+          <h2 class="cta__title">
+            ¿Listo para empezar tu{" "}
+            <span
+              class={
+                gradient === "blue-light"
+                  ? "text-gradient-blue"
+                  : "text-gradient-accent"
+              }
+            >
+              Viaje
+            </span>
+            ?
+          </h2>
+          <p>
+            Únete a CDAM hoy mismo y descubre el poder del movimiento. Tu
+            primera clase de prueba es totalmente gratuita.
+          </p>
+          <div class="cta__action">
+            <ButtonSolid
+              label="Agendar clase de prueba"
+              link={waLink}
+              gradient={gradient}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

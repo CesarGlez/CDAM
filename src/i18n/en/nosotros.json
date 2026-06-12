@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "About Us | CDAM"
+  },
+  "hero": {
+    "title": "Our History",
+    "subtitle": "From the heart of tradition"
+  },
+  "presentation": {
+    "title": "Passion that transcends <span class='text-gradient-blue'>Generaciones</span>",
+    "text1": "At CDAM, we don't just teach steps; we cultivate the soul through movement. Our mission is to preserve and share the richness of folkloric and contemporary dance, creating a space where tradition meets innovation.",
+    "text2": "With over a decade of history, we have established ourselves as a vibrant community where each student discovers their own artistic potential under the guidance of passionate and expert instructors.",
+    "stats": {
+      "experience": "Years of Experience",
+      "students": "Students Trained"
+    }
+  },
+  "mv": {
+    "mission": {
+      "subtitle": "Our Mission",
+      "title": "To train well-rounded artists through dance,",
+      "title_gradient": "preserving our roots.",
+      "description": "We foster discipline, respect, and passion in every movement. We create a space where tradition meets innovation, building bridges between generations through the art of movement."
+    },
+    "vision": {
+      "subtitle": "Our Vision",
+      "title": "To be the leading center for",
+      "title_gradient": "artistic training in the region.",
+      "description": "We aspire to create a new generation of artists who take the cultural legacy of dance beyond our borders, recognized for their academic excellence and social impact on the community."
+    }
+  },
+  "values": {
+    "title": "Our <span class='text-gradient-blue'>Values</span>",
+    "items": {
+      "discipline": {
+        "title": "Discipline & Commitment",
+        "text": "Constant dedication to learning and continuous improvement in dance, ensuring your artistic growth."
+      },
+      "passion": {
+        "title": "Passion for Art",
+        "text": "Authentic expression and total devotion in every movement and interpretation, creating deep connections."
+      },
+      "tradition": {
+        "title": "Respect for Traditions",
+        "text": "Valuing and preserving the profound cultural legacy of our roots through performance and movement."
+      },
+      "teamwork": {
+        "title": "Teamwork",
+        "text": "Fostering collaboration, empathy, and mutual support within our grand family and community."
+      }
+    }
+  },
+  "instructors": {
+    "title": "Our <span class='text-gradient'>Instructors</span>",
+    "subtitle": "A passionate team dedicated to guiding your artistic path.",
+    "list": [
+      {
+        "name": "Elena Martínez",
+        "role": "Artistic Director",
+        "bio": "20 years of experience in contemporary dance."
+      },
+      {
+        "name": "Carlos Ruiz",
+        "role": "Folklore Teacher",
+        "bio": "Specialist in regional dances and fusion."
+      },
+      {
+        "name": "Sofía Chen",
+        "role": "Choreographer",
+        "bio": "Expert in fluid movement and body expression."
+      }
+    ]
+  },
+  "contact_section": {
+    "title": "Ready to dance with <span class='text-gradient-blue'>us</span>?",
+    "text": "Whether you want to join our group, book a performance, or simply learn more about our culture, we are here for you.",
+    "cards": {
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "location_val": "Andean Cultural Center"
+    },
+    "schedule": {
+      "title": "Rehearsal Schedule",
+      "days": "Tuesday and Wednesday",
+      "hours": "7:00 PM - 9:00 PM",
+      "footer": "✨ New members are always welcome"
+    },
+    "form": {
+      "name_label": "Full Name",
+      "name_placeholder": "Your name",
+      "email_label": "Email",
+      "email_placeholder": "you@email.com",
+      "phone_label": "Phone (Optional)",
+      "phone_placeholder": "+1 (555) 123-4567",
+      "message_label": "Message",
+      "message_placeholder": "Tell us about yourself and why you want to join CDAM...",
+      "submit": "Send Message"
+    }
+  }
+}

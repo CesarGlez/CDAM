@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Nosotros | CDAM"
+  },
+  "hero": {
+    "title": "Nuestra Historia",
+    "subtitle": "Desde el corazón de la tradición"
+  },
+  "presentation": {
+    "title": "Pasión que trasciende <span class='text-gradient-blue'>Generaciones</span>",
+    "text1": "En CDAM, no solo enseñamos pasos; cultivamos el alma a través del movimiento. Nuestra misión es preservar y difundir la riqueza de la danza folklórica y contemporánea, creando un espacio donde la tradición se encuentra con la innovación.",
+    "text2": "Con más de una década de trayectoria, nos hemos consolidado como una comunidad vibrante donde cada estudiante descubre su propio potencial artístico bajo la guía de instructores apasionados y expertos.",
+    "stats": {
+      "experience": "Años de Experiencia",
+      "students": "Alumnos Formados"
+    }
+  },
+  "mv": {
+    "mission": {
+      "subtitle": "Nuestra Misión",
+      "title": "Formar artistas íntegros a través de la danza,",
+      "title_gradient": "preservando nuestras raíces.",
+      "description": "Fomentamos la disciplina, el respeto y la pasión en cada movimiento. Creamos un espacio donde la tradición se encuentra con la innovación, construyendo puentes entre generaciones a través del arte del movimiento."
+    },
+    "vision": {
+      "subtitle": "Nuestra Visión",
+      "title": "Ser el centro de formación",
+      "title_gradient": "artística referente en la región.",
+      "description": "Aspiramos a crear una nueva generación de artistas que lleven el legado cultural de la danza más allá de nuestras fronteras, reconocidos por su excelencia académica y su impacto social en la comunidad."
+    }
+  },
+  "values": {
+    "title": "Nuestros <span class='text-gradient-blue'>Valores</span>",
+    "items": {
+      "discipline": {
+        "title": "Disciplina y Compromiso",
+        "text": "Dedicación constante hacia el aprendizaje y la mejora continua en la danza, asegurando tu crecimiento artístico."
+      },
+      "passion": {
+        "title": "Pasión por el Arte",
+        "text": "Expresión auténtica y entrega total en cada movimiento e interpretación, creando conexiones profundas."
+      },
+      "tradition": {
+        "title": "Respeto a las Tradiciones",
+        "text": "Valorar y preservar el profundo legado cultural de nuestras raíces a través de la interpretación y el movimiento."
+      },
+      "teamwork": {
+        "title": "Trabajo en Equipo",
+        "text": "Fomentar la colaboración, la empatía y el apoyo mutuo dentro de nuestra gran familia y comunidad."
+      }
+    }
+  },
+  "instructors": {
+    "title": "Nuestros <span class='text-gradient'>Maestros</span>",
+    "subtitle": "Un equipo apasionado dedicado a guiar tu camino artístico.",
+    "list": [
+      {
+        "name": "Elena Martínez",
+        "role": "Directora Artística",
+        "bio": "20 años de trayectoria en danza contemporánea."
+      },
+      {
+        "name": "Carlos Ruiz",
+        "role": "Maestro de Folclore",
+        "bio": "Especialista en danzas regionales y fusión."
+      },
+      {
+        "name": "Sofía Chen",
+        "role": "Coreógrafa",
+        "bio": "Experta en movimiento fluido y expresión corporal."
+      }
+    ]
+  },
+  "contact_section": {
+    "title": "¿Listo para bailar con <span class='text-gradient-blue'>nosotros</span>?",
+    "text": "Ya sea que quieras formar parte de nuestro grupo, contratar una presentación o simplemente conocer más sobre nuestra cultura, estamos aquí para ti.",
+    "cards": {
+      "email": "Email",
+      "phone": "Teléfono",
+      "location": "Ubicación",
+      "location_val": "Centro Cultural Andino"
+    },
+    "schedule": {
+      "title": "Horarios de Ensayo",
+      "days": "Martes y Miércoles",
+      "hours": "7:00 PM - 9:00 PM",
+      "footer": "✨ Nuevos miembros siempre bienvenidos"
+    },
+    "form": {
+      "name_label": "Nombre Completo",
+      "name_placeholder": "Tu nombre",
+      "email_label": "Email",
+      "email_placeholder": "tu@email.com",
+      "phone_label": "Teléfono (Opcional)",
+      "phone_placeholder": "+1 (555) 123-4567",
+      "message_label": "Mensaje",
+      "message_placeholder": "Cuéntanos sobre ti y por qué quieres unirte a CDAM...",
+      "submit": "Enviar Mensaje"
+    }
+  }
+}

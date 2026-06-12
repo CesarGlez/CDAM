@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "Classes | CDAM"
+  },
+  "hero": {
+    "title": "Learn to <span class='text-gradient'>Dance</span>",
+    "subtitle": "Your artistic path starts here"
+  },
+  "intro": {
+    "title": "Welcome to our <span class='text-gradient-blue'>Movement Space</span>",
+    "p1": "At CDAM we offer classes designed for all levels and ages. Whether you are taking your first steps or looking to polish your professional technique, you will find a place for yourself in our community.",
+    "p2": "Our programs integrate physical conditioning, body expression, and choreographic learning, guided by a highly qualified teaching staff."
+  },
+  "benefits": {
+    "title": "Benefits of dancing at <span class='text-gradient-blue'>CDAM</span>",
+    "subtitle": "More than technique, a healthy and creative lifestyle",
+    "list": [
+      {
+        "title": "Physical Health & Flexibility",
+        "description": "Improve your posture, strength, and endurance through exercises designed to protect and boost your body."
+      },
+      {
+        "title": "Mental & Emotional Well-being",
+        "description": "Dance is a creative escape that reduces stress, improves mood, and boosts self-confidence."
+      },
+      {
+        "title": "Supportive Community",
+        "description": "Become part of a group of passionate individuals who will motivate and support you every step of the way."
+      },
+      {
+        "title": "Expression Without Limits",
+        "description": "Learn to tell stories and connect with your emotions through the universal language of movement."
+      }
+    ]
+  },
+  "carousel": {
+    "title": "Explore our <span class='text-gradient-blue'>Disciplines</span>",
+    "subtitle": "Swipe to learn the details of our featured classes.",
+    "button_info": "More information"
+  },
+  "grid": {
+    "title": "Our <span class='text-gradient-accent'>Classes</span>",
+    "subtitle": "Find the style that resonates with your inner rhythm.",
+    "button_info": "More info",
+    "items": [
+      {
+        "title": "Contemporary Dance",
+        "level": "All levels",
+        "desc": "Explore the freedom of movement and modern technique."
+      },
+      {
+        "title": "Folk Fusion",
+        "level": "Intermediate",
+        "desc": "Mexican tradition with contemporary touches."
+      },
+      {
+        "title": "Body Expression",
+        "level": "Beginners",
+        "desc": "Connect with your emotions through the body."
+      },
+      {
+        "title": "Choreography Workshop",
+        "level": "Advanced",
+        "desc": "Create your own pieces under professional guidance."
+      }
+    ]
+  },
+  "slides": {
+    "danza-contemporanea": {
+      "title": "Contemporary Dance",
+      "description": "Explore the freedom of movement and modern technique in our contemporary dance class.",
+      "full_info": [
+        "Contemporary Dance is a discipline that seeks to express an idea, feeling, or emotion through free and interpretative body movement. At CDAM, we focus on breaking ballet's traditional structures and exploring the deep connection between breathing, body weight, and space.",
+        "Our classes integrate floor work techniques (release and flying low), improvisation, and dynamic choreographic sequences. You will learn to fluidly transition through different energy levels, developing strength, flexibility, and a high spatial awareness that will boost your individual expression.",
+        "No prior experience is necessary. This class is open to all levels, from beginners to advanced dancers who wish to refine their technique."
+      ]
+    },
+    "clase-avanzada": {
+      "title": "Advanced Class",
+      "description": "Choreography workshop and artistic creation for experienced dancers looking to challenge their limits.",
+      "full_info": [
+        "The Advanced Class is designed specifically for experienced dancers who want to challenge their technical limits and expand their movement vocabulary. We delve into complex choreographic sequences requiring high agility, coordination, and stage presence.",
+        "Through guided improvisation and composition workshops, students learn to create their own pieces and connect with other performers in a collaborative creative environment. This class is the ideal space to refine your technique and develop your own artistic style."
+      ]
+    },
+    "clase-profesional": {
+      "title": "Professional Class",
+      "description": "High-performance training focused on rigorous technique and preparation for the professional stage.",
+      "full_info": [
+        "The Professional Class represents the pinnacle of our training at CDAM. It is oriented towards dancers who aspire to the professional stage or are already part of it. The focus is on high performance, working intensively on physical strength, technical precision, and stage projection.",
+        "Sessions include rigorous physical conditioning, detailed study of contemporary repertoires, and professional feedback sessions. We prepare you for auditions, festivals, and major scenic projects, guided by internationally renowned instructors."
+      ]
+    }
+  }
+}

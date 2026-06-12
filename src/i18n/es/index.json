@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "CDAM | Comunidad de Danza",
+    "description": "CDAM - Comunidad de Danza. Clases, eventos y shows de danza contemporánea y folclórica."
+  },
+  "hero": {
+    "title": "Eleva tu <span class='text-gradient'>Espíritu</span> a través de la <span class='text-gradient-accent'>Danza</span>",
+    "subtitle": "Bienvenido a la comunidad",
+    "description": "En CDAM, fusionamos la tradición con la innovación para crear experiencias únicas de movimiento y expresión artística."
+  },
+  "about": {
+    "title": "Más que una escuela, una <span class='text-gradient'>Comunidad</span>",
+    "p1": "CDAM nació de la pasión por preservar y evolucionar el arte del movimiento. Creemos que la danza es un lenguaje universal que conecta cuerpos, mentes y almas.",
+    "p2": "Nuestra metodología combina la disciplina técnica con la libertad creativa, permitiendo que cada estudiante encuentre su propia voz a través del baile.",
+    "button_label": "Conoce nuestra historia"
+  },
+  "multidisciplinary": {
+    "title": "Explora nuestras <span class='text-gradient-blue'>Clases Multidisciplinarias</span>",
+    "p1": "En CDAM, ofrecemos una amplia gama de disciplinas para todos los niveles. Desde la fuerza de lo urbano hasta la fluidez de lo contemporáneo, cada clase está diseñada para desafiarte y potenciar tu talento.",
+    "p2": "Nuestra misión es brindar una formación integral que permita a nuestros estudiantes dominar diferentes lenguajes del movimiento, fomentando la versatilidad y la expresión artística sin límites.",
+    "button_label": "Ve nuestras clases"
+  },
+  "video": {
+    "title": "Descubre la Experiencia <span class='text-gradient-blue'>CDAM</span>",
+    "description": "Un espacio donde el movimiento, la técnica y la pasión se unen. Echa un vistazo al ambiente de nuestras clases y encuentra el ritmo que te inspira."
+  },
+  "stats": [
+    { "value": "15+", "label": "Años de Experiencia" },
+    { "value": "500+", "label": "Estudiantes" },
+    { "value": "20+", "label": "Premios Nacionales" },
+    { "value": "10+", "label": "Obras Originales" }
+  ],
+  "gallery": {
+    "title": "Nuestra <span class='text-gradient'>Galería</span>",
+    "categories": {
+      "todos": "Todos",
+      "shows": "Shows",
+      "clases": "Clases",
+      "eventos": "Eventos"
+    },
+    "items": {
+      "condor": "Vuelo del Cóndor",
+      "ensayo": "Ensayo General",
+      "fusion": "Fusión Folclórica",
+      "taller": "Taller de Expresión"
+    }
+  }
+}

@@ -60,20 +60,26 @@
   &__social {
     .social-links {
       display: flex;
-      gap: 1rem;
+      gap: 1.25rem;
       
       a {
-        @include flex-center;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.05);
-        font-weight: 700;
-        font-size: 0.75rem;
+        color: $color-text-muted;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          color 0.3s ease,
+          transform 0.2s ease;
+        text-decoration: none;
         
         &:hover {
-          background: $gradient-primary;
-          transform: translateY(-3px);
+          color: $color_gold;
+          transform: translateY(-2px);
+        }
+
+        svg {
+          width: 23px;
+          height: 23px;
         }
       }
     }

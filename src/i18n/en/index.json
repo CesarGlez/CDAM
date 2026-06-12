@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "CDAM | Dance Community",
+    "description": "CDAM - Dance Community. Classes, events and shows of contemporary and folkloric dance."
+  },
+  "hero": {
+    "title": "Elevate your <span class='text-gradient'>Spirit</span> through <span class='text-gradient-accent'>Dance</span>",
+    "subtitle": "Welcome to the community",
+    "description": "At CDAM, we blend tradition with innovation to create unique experiences of movement and artistic expression."
+  },
+  "about": {
+    "title": "More than a school, a <span class='text-gradient'>Community</span>",
+    "p1": "CDAM was born from a passion to preserve and evolve the art of movement. We believe dance is a universal language connecting bodies, minds, and souls.",
+    "p2": "Our methodology combines technical discipline with creative freedom, allowing each student to find their own voice through dance.",
+    "button_label": "Learn our story"
+  },
+  "multidisciplinary": {
+    "title": "Explore our <span class='text-gradient-blue'>Multidisciplinary Classes</span>",
+    "p1": "At CDAM, we offer a wide range of disciplines for all levels. From the strength of urban dance to the fluidity of contemporary dance, each class is designed to challenge you and boost your talent.",
+    "p2": "Our mission is to provide comprehensive training that enables our students to master different movement languages, fostering versatility and limitless artistic expression.",
+    "button_label": "See our classes"
+  },
+  "video": {
+    "title": "Discover the <span class='text-gradient-blue'>CDAM</span> Experience",
+    "description": "A space where movement, technique, and passion come together. Take a look at our class environment and find the rhythm that inspires you."
+  },
+  "stats": [
+    { "value": "15+", "label": "Years of Experience" },
+    { "value": "500+", "label": "Students" },
+    { "value": "20+", "label": "National Awards" },
+    { "value": "10+", "label": "Original Works" }
+  ],
+  "gallery": {
+    "title": "Our <span class='text-gradient'>Gallery</span>",
+    "categories": {
+      "todos": "All",
+      "shows": "Shows",
+      "clases": "Classes",
+      "eventos": "Events"
+    },
+    "items": {
+      "condor": "Flight of the Condor",
+      "ensayo": "General Rehearsal",
+      "fusion": "Folkloric Fusion",
+      "taller": "Expression Workshop"
+    }
+  }
+}

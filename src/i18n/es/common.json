@@ -1,0 +1,65 @@
+{
+  "navbar": {
+    "logo": {
+      "main": "CDAM",
+      "sub": "Compañia de Danza Alejandra Maya"
+    },
+    "links": {
+      "home": "Inicio",
+      "about": "Nosotros",
+      "classes": "Clases",
+      "contact": "Contacto"
+    }
+  },
+  "footer": {
+    "brand_description": "Elevando el espíritu a través del movimiento desde el corazón de la tradición.",
+    "headings": {
+      "explore": "Explorar",
+      "contact": "Contacto",
+      "follow_us": "Síguenos"
+    },
+    "links": {
+      "about": "Nosotros",
+      "gallery": "Galería",
+      "classes": "Clases",
+      "shows": "Shows"
+    },
+    "contact": {
+      "address": "Calle de las Artes 123, Ciudad de México",
+      "email": "hola@cdam.com",
+      "phone": "+52 55 1234 5678"
+    },
+    "copyright": "© {year} CDAM Dance Community. Todos los derechos reservados."
+  },
+  "cta": {
+    "title": "¿Listo para empezar tu <span class='{class}'>Viaje</span>?",
+    "description": "Únete a CDAM hoy mismo y descubre el poder del movimiento. Tu primera clase de prueba es totalmente gratuita.",
+    "button_label": "Agendar clase de prueba",
+    "whatsapp_message": "¡Hola! Me gustaría agendar una clase de prueba gratuita."
+  },
+  "whatsapp": {
+    "message": "¡Hola! Me gustaría recibir más información sobre las clases de CDAM.",
+    "aria_label": "Contactar por WhatsApp"
+  },
+  "steps": {
+    "title": "Empieza tu <span class='text-gradient'>Aventura</span>",
+    "subtitle": "Tres sencillos pasos para unirte a nuestra comunidad de danza",
+    "list": [
+      {
+        "number": "1",
+        "title": "Agenda tu Clase",
+        "description": "Contáctanos vía WhatsApp para elegir el horario y estilo que mejor se adapte a ti."
+      },
+      {
+        "number": "2",
+        "title": "Prueba Gratis",
+        "description": "Ven a nuestra academia, conoce a los maestros y experimenta una sesión completa sin costo."
+      },
+      {
+        "number": "3",
+        "title": "Únete a la Familia",
+        "description": "Elige tu plan e intégrate a nuestra comunidad de apasionados por el movimiento."
+      }
+    ]
+  }
+}

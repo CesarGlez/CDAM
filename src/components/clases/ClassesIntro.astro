@@ -37,7 +37,9 @@ const images = [img1, img2, img3, img4];
 
 <script>
   function initClassesIntroAnimation() {
-    const content = document.querySelector<HTMLElement>(".classes-intro__content");
+    const content = document.querySelector<HTMLElement>(
+      ".classes-intro__content",
+    );
     if (!content) return;
 
     content.classList.remove("is-visible");
@@ -51,7 +53,7 @@ const images = [img1, img2, img3, img4];
           }
         });
       },
-      { threshold: 0.7 }
+      { threshold: 0.7 },
     );
 
     observer.observe(content);

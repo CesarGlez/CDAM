@@ -6,72 +6,122 @@ import benefitsImg from "../../assets/images/benefits.png";
 <section class="benefits">
   <div class="container benefits__container">
     <div class="benefits__image-wrapper">
-      <Image 
-        src={benefitsImg} 
-        alt="Beneficios de tomar clases en la academia" 
-        class="benefits__image" 
+      <Image
+        src={benefitsImg}
+        alt="Beneficios de tomar clases en la academia"
+        class="benefits__image"
       />
     </div>
-    
+
     <div class="benefits__content">
       <h2 class="benefits__title">
-        Beneficios de tomar clases en <span class="text-gradient-blue">nuestra academia</span>
+        Beneficios de tomar clases en <span class="text-gradient-blue"
+          >nuestra academia</span
+        >
       </h2>
-      
+
       <p class="benefits__description">
-        Descubre cómo la danza transforma tu vida diaria, ofreciéndote un espacio de desconexión, salud y comunidad. No se trata solo de aprender pasos, sino de conectar con tu ritmo interno.
+        Descubre cómo la danza transforma tu vida diaria, ofreciéndote un
+        espacio de desconexión, salud y comunidad. No se trata solo de aprender
+        pasos, sino de conectar con tu ritmo interno.
       </p>
-      
+
       <p class="benefits__description">
-        En CDAM, diseñamos cada sesión para que disfrutes del proceso mientras desarrollas habilidades físicas y emocionales que te acompañarán siempre.
+        En CDAM, diseñamos cada sesión para que disfrutes del proceso mientras
+        desarrollas habilidades físicas y emocionales que te acompañarán
+        siempre.
       </p>
 
       <ul class="benefits__list">
         <li class="benefits__item">
           <span class="benefits__icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </span>
           <div class="benefits__text">
             <strong>Diversión & Desconexión Creativa</strong>
-            <p>Un espacio exclusivo para ti, libre de tensiones diarias, diseñado para reír, socializar y recargar tu energía vital.</p>
+            <p>
+              Un espacio exclusivo para ti, libre de tensiones diarias, diseñado
+              para reír, socializar y recargar tu energía vital.
+            </p>
           </div>
         </li>
 
         <li class="benefits__item">
           <span class="benefits__icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </span>
           <div class="benefits__text">
             <strong>Salud Cardiovascular & Coordinación</strong>
-            <p>Mejora tu condición física general, aumenta la flexibilidad corporal y afina tu coordinación motriz al ritmo de la música.</p>
+            <p>
+              Mejora tu condición física general, aumenta la flexibilidad
+              corporal y afina tu coordinación motriz al ritmo de la música.
+            </p>
           </div>
         </li>
 
         <li class="benefits__item">
           <span class="benefits__icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </span>
           <div class="benefits__text">
             <strong>Reducción de Estrés & Autoestima</strong>
-            <p>Estimula endorfinas que elevan tu estado de ánimo, incrementan la seguridad en ti mismo y la confianza corporal.</p>
+            <p>
+              Estimula endorfinas que elevan tu estado de ánimo, incrementan la
+              seguridad en ti mismo y la confianza corporal.
+            </p>
           </div>
         </li>
 
         <li class="benefits__item">
           <span class="benefits__icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </span>
           <div class="benefits__text">
             <strong>Comunidad Inclusiva & Apoyo</strong>
-            <p>Forma parte de un grupo apasionado que apoya tu progreso paso a paso, en un ambiente libre de juicios.</p>
+            <p>
+              Forma parte de un grupo apasionado que apoya tu progreso paso a
+              paso, en un ambiente libre de juicios.
+            </p>
           </div>
         </li>
       </ul>
@@ -104,7 +154,7 @@ import benefitsImg from "../../assets/images/benefits.png";
           }
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
 
     observer.observe(list);

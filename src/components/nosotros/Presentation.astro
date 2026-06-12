@@ -45,7 +45,9 @@ import imgDancer from "../../assets/images/nosotros/img_01.png";
 
 <script>
   function initPresentationAnimation() {
-    const content = document.querySelector<HTMLElement>(".presentation__content");
+    const content = document.querySelector<HTMLElement>(
+      ".presentation__content",
+    );
     if (!content) return;
 
     content.classList.remove("is-visible");
@@ -59,7 +61,7 @@ import imgDancer from "../../assets/images/nosotros/img_01.png";
           }
         });
       },
-      { threshold: 0.7 }
+      { threshold: 0.7 },
     );
 
     observer.observe(content);

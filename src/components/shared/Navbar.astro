@@ -1,20 +1,27 @@
 ---
+import { getLang, useTranslations } from "../../i18n/utils";
+
+import { Icon } from "astro-icon/components";
+
 const pathname = Astro.url.pathname;
 const currentPath = pathname.replace(/\/$/, "");
+
+const lang = getLang(Astro.currentLocale, Astro.url);
+const t = useTranslations(lang);
 ---
 
 <nav class="navbar" transition:persist="navbar">
   <div class="container navbar__content">
     <a href="/" class="navbar__logo">
-      <span class="navbar__logo-main">CDAM</span>
-      <span class="navbar__logo-sub">Centro de Danza Alejandra Maya</span>
+      <span class="navbar__logo-main">{t("common.navbar.logo.main")}</span>
+      <span class="navbar__logo-sub">{t("common.navbar.logo.sub")}</span>
     </a>
 
     <ul class="navbar__links">
       <li class="navbar__mobile-logo-container">
         <a href="/" class="navbar__logo navbar__logo--mobile-menu">
-          <span class="navbar__logo-main">CDAM</span>
-          <span class="navbar__logo-sub">Centro de Danza Alejandra Maya</span>
+          <span class="navbar__logo-main">{t("common.navbar.logo.main")}</span>
+          <span class="navbar__logo-sub">{t("common.navbar.logo.sub")}</span>
         </a>
       </li>
       <li>
@@ -55,7 +62,8 @@ const currentPath = pathname.replace(/\/$/, "");
         rel="noopener noreferrer"
         aria-label="Instagram"
       >
-        <svg
+        <Icon name="instagram" />
+        <!-- <svg
           xmlns="http://www.w3.org/2000/svg"
           width="20"
           height="20"
@@ -70,7 +78,7 @@ const currentPath = pathname.replace(/\/$/, "");
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-        </svg>
+        </svg> -->
       </a>
       <a
         href="https://facebook.com"
@@ -78,7 +86,8 @@ const currentPath = pathname.replace(/\/$/, "");
         rel="noopener noreferrer"
         aria-label="Facebook"
       >
-        <svg
+        <Icon name="facebook" />
+        <!-- <svg
           xmlns="http://www.w3.org/2000/svg"
           width="20"
           height="20"
@@ -93,7 +102,7 @@ const currentPath = pathname.replace(/\/$/, "");
           <path
             d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
           ></path>
-        </svg>
+        </svg> -->
       </a>
       <a
         href="https://tiktok.com"
@@ -101,7 +110,8 @@ const currentPath = pathname.replace(/\/$/, "");
         rel="noopener noreferrer"
         aria-label="TikTok"
       >
-        <svg
+        <Icon name="tiktok" />
+        <!-- <svg
           xmlns="http://www.w3.org/2000/svg"
           width="20"
           height="20"
@@ -115,7 +125,7 @@ const currentPath = pathname.replace(/\/$/, "");
         >
           <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
           <path d="M9 12v6a4 4 0 1 1-4-4"></path>
-        </svg>
+        </svg> -->
       </a>
     </div>
 
@@ -140,6 +150,8 @@ const currentPath = pathname.replace(/\/$/, "");
       return;
     }
     navbar.dataset.initialized = "true";
+
+
 
     const toggle = document.querySelector(".navbar__toggle");
     const links = document.querySelector(".navbar__links");

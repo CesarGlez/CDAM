@@ -1,67 +1,85 @@
 ---
-import { Image } from 'astro:assets';
-import img1 from '../../assets/images/gallery-1.png';
-import img2 from '../../assets/images/gallery-2.png';
-import img3 from '../../assets/images/gallery-3.png';
-import img4 from '../../assets/images/gallery-4.png';
+import { Image } from "astro:assets";
+import img1 from "../../assets/images/gallery-1.png";
+import img2 from "../../assets/images/gallery-2.png";
+import img3 from "../../assets/images/gallery-3.png";
+import img4 from "../../assets/images/gallery-4.png";
 
 const items = [
-  { id: 1, category: 'shows', img: img1, title: 'Vuelo del Condor' },
-  { id: 2, category: 'clases', img: img2, title: 'Ensayo General' },
-  { id: 3, category: 'shows', img: img3, title: 'Fusión Folclórica' },
-  { id: 4, category: 'eventos', img: img4, title: 'Taller de Expresión' },
+  { id: 1, category: "shows", img: img1, title: "Vuelo del Condor" },
+  { id: 2, category: "clases", img: img2, title: "Ensayo General" },
+  { id: 3, category: "shows", img: img3, title: "Fusión Folclórica" },
+  { id: 4, category: "eventos", img: img4, title: "Taller de Expresión" },
 ];
 
-const categories = ['todos', 'shows', 'clases', 'eventos'];
+const categories = ["todos", "shows", "clases", "eventos"];
 ---
+
 <section class="gallery" id="gallery">
   <div class="container">
     <div class="gallery__header">
-      <h2 class="gallery__title">Nuestra <span class="text-gradient">Galería</span></h2>
+      <h2 class="gallery__title">
+        Nuestra <span class="text-gradient">Galería</span>
+      </h2>
       <div class="gallery__filters">
-        {categories.map(cat => (
-          <button class="filter-btn" data-category={cat}>
-            {cat.charAt(0).toUpperCase() + cat.slice(1)}
-          </button>
-        ))}
+        {
+          categories.map((cat) => (
+            <button class="filter-btn" data-category={cat}>
+              {cat.charAt(0).toUpperCase() + cat.slice(1)}
+            </button>
+          ))
+        }
       </div>
     </div>
 
     <div class="gallery__grid">
-      {items.map(item => (
-        <div class="gallery-item" data-category={item.category}>
-          <Image src={item.img} alt={item.title} class="gallery-item__image" />
-          <div class="gallery-item__overlay">
-            <h3>{item.title}</h3>
-            <p>{item.category.charAt(0).toUpperCase() + item.category.slice(1)}</p>
+      {
+        items.map((item) => (
+          <div class="gallery-item" data-category={item.category}>
+            <Image
+              src={item.img}
+              alt={item.title}
+              class="gallery-item__image"
+            />
+            <div class="gallery-item__overlay">
+              <h3>{item.title}</h3>
+              <p>
+                {item.category.charAt(0).toUpperCase() + item.category.slice(1)}
+              </p>
+            </div>
           </div>
-        </div>
-      ))}
+        ))
+      }
     </div>
   </div>
 </section>
 
 <script>
-  const buttons = document.querySelectorAll('.filter-btn');
-  const items = document.querySelectorAll('.gallery-item');
+  const buttons = document.querySelectorAll(".filter-btn");
+  const items = document.querySelectorAll(".gallery-item");
 
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const category = btn.getAttribute('data-category');
-      
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const category = btn.getAttribute("data-category");
 
-      items.forEach(item => {
-        if (category === 'todos' || item.getAttribute('data-category') === category) {
-          (item as HTMLElement).style.display = 'block';
+      buttons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      items.forEach((item) => {
+        if (
+          category === "todos" ||
+          item.getAttribute("data-category") === category
+        ) {
+          (item as HTMLElement).style.display = "block";
         } else {
-          (item as HTMLElement).style.display = 'none';
+          (item as HTMLElement).style.display = "none";
         }
       });
     });
   });
 
   // Set default active button
-  document.querySelector('.filter-btn[data-category="todos"]')?.classList.add('active');
+  document
+    .querySelector('.filter-btn[data-category="todos"]')
+    ?.classList.add("active");
 </script>

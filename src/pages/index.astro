@@ -8,12 +8,18 @@ import Footer from "../components/shared/Footer.astro";
 import SpotlightSection from "../components/shared/SpotlightSection.astro";
 import VideoPlayer from "../components/index/VideoPlayer.astro";
 import TrialClassSteps from "../components/shared/TrialClassSteps.astro";
+import { getLang, useTranslations } from "../i18n/utils";
+
+import indexBanner from "../../public/videos/index_banner.mp4";
+
+const lang = getLang(Astro.currentLocale, Astro.url);
+const t = useTranslations(lang);
 ---
 
-<Layout title="CDAM | Comunidad de Danza">
+<Layout title={t("index.meta.title")} description={t("index.meta.description")}>
 	<Navbar />
 	<main>
-		<Hero />
+		<Hero mediaType="video" bgVideo={indexBanner} />
 
 		<SpotlightSection>
 			<About />
@@ -24,8 +30,8 @@ import TrialClassSteps from "../components/shared/TrialClassSteps.astro";
 		<VideoPlayer
 			buttonGradient="blue"
 			videoSrc="https://assets.mixkit.co/videos/preview/mixkit-group-of-artists-practicing-a-dance-routine-40521-large.mp4"
-			title="Descubre la Experiencia <span class='text-gradient-blue'>CDAM</span>"
-			description="Un espacio donde el movimiento, la técnica y la pasión se unen. Echa un vistazo al ambiente de nuestras clases y encuentra el ritmo que te inspira."
+			title={t("index.video.title")}
+			description={t("index.video.description")}
 		/>
 
 		<SpotlightSection>

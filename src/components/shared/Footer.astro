@@ -1,50 +1,61 @@
 ---
+import { getLang, useTranslations } from "../../i18n/utils";
+import { Icon } from "astro-icon/components";
+
 const currentYear = new Date().getFullYear();
+
+const lang = getLang(Astro.currentLocale, Astro.url);
+const t = useTranslations(lang);
 ---
 
 <footer class="footer" id="contact">
   <div class="container footer__grid">
     <div class="footer__brand">
       <a href="/" class="footer__logo">
-        <span class="footer__logo-main">CDAM</span>
-        <span class="footer__logo-sub">Centro de Danza Alejandra Maya</span>
+        <span class="footer__logo-main">{t("common.navbar.logo.main")}</span>
+        <span class="footer__logo-sub">{t("common.navbar.logo.sub")}</span>
       </a>
       <p>
-        Elevando el espíritu a través del movimiento desde el corazón de la
-        tradición.
+        {t("common.footer.brand_description")}
       </p>
     </div>
 
     <div class="footer__links">
-      <h4>Explorar</h4>
+      <h4>{t("common.footer.headings.explore")}</h4>
       <ul>
-        <li><a href="#about">Nosotros</a></li>
-        <li><a href="#gallery">Galería</a></li>
-        <li><a href="#classes">Clases</a></li>
-        <li><a href="#shows">Shows</a></li>
+        <li><a href="#about">{t("common.footer.links.about")}</a></li>
+        <li><a href="#gallery">{t("common.footer.links.gallery")}</a></li>
+        <li><a href="#classes">{t("common.footer.links.classes")}</a></li>
+        <li><a href="#shows">{t("common.footer.links.shows")}</a></li>
       </ul>
     </div>
 
     <div class="footer__contact">
-      <h4>Contacto</h4>
-      <p>Calle de las Artes 123, Ciudad de México</p>
-      <p>hola@cdam.com</p>
-      <p>+52 55 1234 5678</p>
+      <h4>{t("common.footer.headings.contact")}</h4>
+      <p>{t("common.footer.contact.address")}</p>
+      <p>{t("common.footer.contact.email")}</p>
+      <p>{t("common.footer.contact.phone")}</p>
     </div>
 
     <div class="footer__social">
-      <h4>Síguenos</h4>
+      <h4>{t("common.footer.headings.follow_us")}</h4>
       <div class="social-links">
-        <a href="#" aria-label="Instagram">IG</a>
-        <a href="#" aria-label="Facebook">FB</a>
-        <a href="#" aria-label="YouTube">YT</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <Icon name="instagram" />
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <Icon name="facebook" />
+        </a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <Icon name="tiktok" />
+        </a>
       </div>
     </div>
   </div>
 
   <div class="footer__bottom container">
     <p>
-      &copy; {currentYear} CDAM Dance Community. Todos los derechos reservados.
+      {t("common.footer.copyright").replace("{year}", currentYear.toString())}
     </p>
   </div>
 </footer>

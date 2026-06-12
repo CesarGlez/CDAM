@@ -1,0 +1,65 @@
+{
+  "navbar": {
+    "logo": {
+      "main": "CDAM",
+      "sub": "Alejandra Maya Dance Company"
+    },
+    "links": {
+      "home": "Home",
+      "about": "About Us",
+      "classes": "Classes",
+      "contact": "Contact"
+    }
+  },
+  "footer": {
+    "brand_description": "Elevating the spirit through movement from the heart of tradition.",
+    "headings": {
+      "explore": "Explore",
+      "contact": "Contact",
+      "follow_us": "Follow Us"
+    },
+    "links": {
+      "about": "About Us",
+      "gallery": "Gallery",
+      "classes": "Classes",
+      "shows": "Shows"
+    },
+    "contact": {
+      "address": "123 Arts Street, Mexico City",
+      "email": "hello@cdam.com",
+      "phone": "+52 55 1234 5678"
+    },
+    "copyright": "© {year} CDAM Dance Community. All rights reserved."
+  },
+  "cta": {
+    "title": "Ready to start your <span class='{class}'>Journey</span>?",
+    "description": "Join CDAM today and discover the power of movement. Your first trial class is completely free.",
+    "button_label": "Schedule a trial class",
+    "whatsapp_message": "Hello! I would like to schedule a free trial class."
+  },
+  "whatsapp": {
+    "message": "Hello! I would like to receive more information about CDAM classes.",
+    "aria_label": "Contact via WhatsApp"
+  },
+  "steps": {
+    "title": "Start Your <span class='text-gradient'>Adventure</span>",
+    "subtitle": "Three simple steps to join our dance community",
+    "list": [
+      {
+        "number": "1",
+        "title": "Schedule Your Class",
+        "description": "Contact us via WhatsApp to choose the schedule and style that suits you best."
+      },
+      {
+        "number": "2",
+        "title": "Free Trial",
+        "description": "Come to our academy, meet the instructors, and experience a full session at no cost."
+      },
+      {
+        "number": "3",
+        "title": "Join the Family",
+        "description": "Choose your plan and become part of our community of passionate dancers."
+      }
+    ]
+  }
+}

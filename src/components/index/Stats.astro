@@ -1,20 +1,23 @@
 ---
 const stats = [
-  { value: '15+', label: 'Años de Experiencia' },
-  { value: '500+', label: 'Estudiantes' },
-  { value: '20+', label: 'Premios Nacionales' },
-  { value: '10+', label: 'Obras Originales' }
+  { value: "15+", label: "Años de Experiencia" },
+  { value: "500+", label: "Estudiantes" },
+  { value: "20+", label: "Premios Nacionales" },
+  { value: "10+", label: "Obras Originales" },
 ];
 ---
+
 <section class="stats">
   <div class="container">
     <div class="stats__grid">
-      {stats.map(stat => (
-        <div class="stat-card">
-          <h3 class="stat-card__value">{stat.value}</h3>
-          <p class="stat-card__label">{stat.label}</p>
-        </div>
-      ))}
+      {
+        stats.map((stat) => (
+          <div class="stat-card">
+            <h3 class="stat-card__value">{stat.value}</h3>
+            <p class="stat-card__label">{stat.label}</p>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
